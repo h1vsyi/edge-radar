@@ -1,5 +1,51 @@
 [
   {
+    "date": "2026-12-30",
+    "title": "桌面机器人唤醒后，屏幕表情与语音开始连续对话",
+    "items": [
+      {
+        "repo": "78/xiaozhi-esp32",
+        "category": "语音交互",
+        "chips": [
+          "ESP32"
+        ],
+        "title": "ESP32 离线唤醒与全双工语音参考实现",
+        "hook": "给桌面机器人接上屏幕表情，喊一声就能与云端模型连续对话。",
+        "hardware": "文档列出 ESP32、ESP32-S3、ESP32-C3/C5/C6/P4 等平台和多款开发板，需联网。"
+      },
+      {
+        "repo": "openai/openai-live-esp32",
+        "category": "语音交互",
+        "chips": [
+          "ESP32"
+        ],
+        "title": "ESP32 上的 OpenAI Live API 语音实验",
+        "hook": "在 Waveshare 圆屏板或 StackChan 上验证 Live API 的实时语音会话。",
+        "hardware": "示例针对 Waveshare ESP32-S3 板、M5Stack CoreS3 LITE、Sonatino、StackChan 等，需联网和 API key。"
+      },
+      {
+        "repo": "secluso/core",
+        "category": "机器视觉",
+        "chips": [
+          "Raspberry Pi"
+        ],
+        "title": "树莓派私有安防摄像头的端到端加密",
+        "hook": "用树莓派 Zero 2W 加摄像头，在手机上查看加密的实时画面和录像。",
+        "hardware": "文档要求 Raspberry Pi Zero 2W、OV5647 或 IMX219 摄像头，以及 Linux VPS 中继和 Android/iPhone。"
+      },
+      {
+        "repo": "tetherto/qvac",
+        "category": "端侧推理",
+        "chips": [
+          "Android"
+        ],
+        "title": "跨平台本地模型 SDK 与兼容 OpenAI 的本地服务",
+        "hook": "在手机或桌面应用里加载本地模型，再把它作为本地服务给 AI 工具调用。",
+        "hardware": "文档列出 Linux、macOS、Windows、Android 和 iOS，本地推理需先下载模型权重。"
+      }
+    ]
+  },
+  {
     "date": "2026-12-29",
     "title": "窗外一声鸟鸣，墙上多了一只鸟",
     "items": [

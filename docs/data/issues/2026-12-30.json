@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-30",
+  "title": "桌面机器人唤醒后，屏幕表情与语音开始连续对话",
+  "lead": "小智在 ESP32 上完成离线唤醒并显示屏幕表情；树莓派摄像头把加密画面送到手机，QVAC 则让本地模型成为可调用的服务。",
+  "items": [
+    {
+      "repo": "78/xiaozhi-esp32",
+      "category": "语音交互",
+      "chips": [
+        "ESP32"
+      ],
+      "title": "ESP32 离线唤醒与全双工语音参考实现",
+      "hook": "给桌面机器人接上屏幕表情，喊一声就能与云端模型连续对话。",
+      "review": "做语音助手时常要自己拼唤醒、AEC、Opus 编码和协议。这份参考实现把离线唤醒、设备端回声消除和音频采集放在终端，经 MQTT+UDP 或 WebSocket 连接云端语音链路，并在屏幕上呈现表情。",
+      "detail": "网络通道按场景分开：MQTT+UDP 默认用于生产部署，加密音频流；WebSocket 主要做开发调试。设备端还提供 MCP 控制扬声器、LED 和舵机，云端 MCP 则扩展搜索或智能家居，作者建议按硬件能力选择。",
+      "hardware": "文档列出 ESP32、ESP32-S3、ESP32-C3/C5/C6/P4 等平台和多款开发板，需联网。",
+      "start": "先刷 ESP32-S3 开发板预构建固件，观察唤醒后屏幕表情与串口音频日志。",
+      "points": [
+        "离线唤醒基于 ESP-SR，唤醒词可定制",
+        "AEC 硬件才支持实时全双工",
+        "设备端与云端两套 MCP 分别控制外设和扩展能力"
+      ],
+      "stars": 35368,
+      "image": {
+        "url": "https://raw.githubusercontent.com/78/xiaozhi-esp32/main/docs/v1/lichuang-s3.jpg",
+        "width": 480,
+        "height": 480
+      }
+    },
+    {
+      "repo": "openai/openai-live-esp32",
+      "category": "语音交互",
+      "chips": [
+        "ESP32"
+      ],
+      "title": "ESP32 上的 OpenAI Live API 语音实验",
+      "hook": "在 Waveshare 圆屏板或 StackChan 上验证 Live API 的实时语音会话。",
+      "review": "想验证 Live API 的 WebRTC 链路，却缺少可直接落地的设备端代码。该仓库提供可移植 C 协议库和 ESP-IDF 适配层，处理信令、Opus 音频与可选摄像头输入，并给出多款开发板的示例应用。",
+      "detail": "SDK 通过可信数据通道传递 JSON 事件，Opus 音频走 SRTP，摄像头可发送 H.264 视频。配置里可设置语音唤醒、待机超时和是否启用托管网页搜索，前端模型与委托后端模型分别指定，适合对照不同交互策略。",
+      "hardware": "示例针对 Waveshare ESP32-S3 板、M5Stack CoreS3 LITE、Sonatino、StackChan 等，需联网和 API key。",
+      "start": "用协议冒烟示例在 QEMU 中试连，观察信令握手与 JSON 事件输出。",
+      "points": [
+        "核心库不依赖板级驱动，应用自行接网络和音频",
+        "可选语音唤醒减少无效推理请求",
+        "作者标注为实验项目，没有稳定性保证"
+      ],
+      "stars": 1257,
+      "image": {
+        "url": "https://raw.githubusercontent.com/openai/openai-live-esp32/main/docs/screenshots/usage.png",
+        "width": 368,
+        "height": 448
+      }
+    },
+    {
+      "repo": "secluso/core",
+      "category": "机器视觉",
+      "chips": [
+        "Raspberry Pi"
+      ],
+      "title": "树莓派私有安防摄像头的端到端加密",
+      "hook": "用树莓派 Zero 2W 加摄像头，在手机上查看加密的实时画面和录像。",
+      "review": "家用摄像头常把视频交给云端，想自托管又怕配置复杂。Secluso 在 Raspberry Pi 上运行摄像头系统，手机端查看直播、接收告警并回放录像，视频经过端到端加密的远程访问，不依赖云端厂商。",
+      "detail": "部署工具在本地生成镜像和摄像头密钥二维码，再通过 SSH 配置中继。安全模型按不可信中继设计，并讨论前向保密与妥协后恢复。作者称镜像、部署工具和 Android 应用都可复现构建，镜像需先自行校验。",
+      "hardware": "文档要求 Raspberry Pi Zero 2W、OV5647 或 IMX219 摄像头，以及 Linux VPS 中继和 Android/iPhone。",
+      "start": "拿树莓派和摄像头模块按指南生成镜像，配对后观察手机端画面是否加密可查。",
+      "points": [
+        "作者声明加密使用由使用者自行承担风险",
+        "中继可自建 Linux VPS 或申请测试托管",
+        "发布镜像可在部署工具修改前校验可复现性"
+      ],
+      "stars": 1708
+    },
+    {
+      "repo": "tetherto/qvac",
+      "category": "端侧推理",
+      "chips": [
+        "Android"
+      ],
+      "title": "跨平台本地模型 SDK 与兼容 OpenAI 的本地服务",
+      "hook": "在手机或桌面应用里加载本地模型，再把它作为本地服务给 AI 工具调用。",
+      "review": "本地跑模型往往要分别对接不同语言和推理运行时。QVAC 提供 JavaScript/TypeScript、Python、Kotlin 和 Swift 的 SDK，覆盖 LLM、语音、视觉等本地负载，也可起 HTTP 服务并暴露兼容 OpenAI 的接口供外部工具连接。",
+      "detail": "Python 包自带 QVAC worker 与 Bare 运行时，文档称其无需 Node.js。Kotlin 端桌面 JVM 客户端需从源码构建，Android 上 SDK 调用相同但要安装发布的 Android 运行时。模型首次加载会先下载权重，流式输出逐 token 回调。",
+      "hardware": "文档列出 Linux、macOS、Windows、Android 和 iOS，本地推理需先下载模型权重。",
+      "start": "跑官方 JS 快速开始，观察模型下载进度和终端流式输出。",
+      "points": [
+        "同一套接口覆盖文本、语音和视觉负载",
+        "本地 HTTP 服务可作为 AI 工具的模型提供方",
+        "Kotlin 示例需 JDK、Node 和 Android NDK 环境"
+      ],
+      "stars": 1031
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 {
+  "78/xiaozhi-esp32": "2026-12-30",
   "ampixa/sanotts": "2026-12-27",
   "arnegiacomo/fugleramme": "2026-12-29",
   "arwidcool/betterspice": "2026-12-26",
@@ -11,6 +12,9 @@
   "lotvulture/lotvulture": "2026-12-26",
   "nejdetkadir/arduino-nano-lm": "2026-12-29",
   "oleost/visionstate": "2026-12-28",
+  "openai/openai-live-esp32": "2026-12-30",
+  "secluso/core": "2026-12-30",
+  "tetherto/qvac": "2026-12-30",
   "tongchen126/litenpu": "2026-12-28",
   "xtardy/tinypawn": "2026-12-27",
   "zou-shui/muggleswand": "2026-12-28"
