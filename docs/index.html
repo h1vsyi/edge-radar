@@ -1,119 +1,27 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edge Radar · 端侧 AI 开源雷达</title>
-<meta name="description" content="面向中文嵌入式、端侧 AI、智能硬件与硬件 Vibe Coding 开发者的开源发现引擎：明确标注芯片、纯离线属性与硬件门槛。">
-<link rel="alternate" type="application/rss+xml" title="Edge Radar · 端侧 AI 项目雷达" href="projects.xml">
-<link rel="alternate" type="application/rss+xml" title="Edge Radar · 雷达周刊" href="weekly.xml">
-<link rel="stylesheet" href="assets/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Edge Radar · 端侧开源日报</title>
+  <meta name="description" content="每天精选 3–6 个端侧 AI 与智能硬件开源项目，讲清看点、硬件与上手第一步。">
+  <link rel="icon" href="assets/radar.svg">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/app.js"></script>
 </head>
 <body>
-<div class="er-app" id="app" data-theme="light">
-  <div class="rail-backdrop" id="rail-backdrop"></div>
-
-  <!-- Committed Dark Hardware Navigation Rail -->
-  <aside class="rail" id="rail" aria-label="主导航与硬件索引">
-    <div class="rail-brand">
-      <a class="brand-link" href="#radar" data-nav="radar">
-        <!-- Bespoke Geometric Silicon Die & Crosshair Logomark -->
-        <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-          <rect x="3" y="3" width="20" height="20" rx="2.5" stroke="#F4F4F5" stroke-width="1.6"/>
-          <path d="M9 1v2M17 1v2M9 23v2M17 23v2M1 9h2M1 17h2M23 9h2M23 17h2" stroke="#9CA3AF" stroke-width="1.5" stroke-linecap="square"/>
-          <path d="M13 7v3.2M13 15.8V19M7 13h3.2M15.8 13H19" stroke="#F4F4F5" stroke-width="1.4" stroke-linecap="square"/>
-          <rect x="11" y="11" width="4" height="4" fill="#D64218"/>
-          <path d="M6 6h2.2" stroke="#D64218" stroke-width="1.6"/>
-        </svg>
-        <div>
-          <span class="brand-word">EDGE RADAR</span>
-          <span class="brand-rev mono">SPEC // REV 2.0</span>
-        </div>
-      </a>
-    </div>
-
-    <div class="rail-section">
-      <div class="rail-label mono">DISCOVERY</div>
-      <nav class="rail-nav" id="rail-nav"></nav>
-    </div>
-
-    <div class="rail-section">
-      <div class="rail-label">
-        <span class="mono">HARDWARE TARGET</span>
-        <button class="rail-reset" id="rail-hw-reset" hidden>清除</button>
-      </div>
-      <div class="hw-matrix" id="hw-matrix"></div>
-    </div>
-
-    <div class="rail-node" id="rail-node">
-      <div class="node-head">
-        <span class="node-title mono"><span class="led-static" id="node-led" aria-hidden="true"></span><span id="node-name">HK1 BOX NODE</span></span>
-        <span class="mono" style="font-size:11px;color:var(--rail-muted)" id="node-time">--:--</span>
-      </div>
-      <div class="node-kv mono">
-        <div><span>TRACKED</span><strong id="node-tracked">-- REPOS</strong></div>
-        <div><span>SNAPSHOT</span><strong id="node-snap">COLD START</strong></div>
-        <div><span>NEW / 7D</span><strong id="node-new">-- REPOS</strong></div>
-        <div><span>SYNC</span><strong id="node-sync">GH PAGES</strong></div>
-      </div>
-      <div class="node-links">
-        <button class="rail-util" id="rail-rss-btn"></button>
-        <button class="rail-util" id="rail-arch-btn">架构说明</button>
-      </div>
-    </div>
-  </aside>
-
-  <!-- Right Workspace -->
-  <div class="workspace">
-    <header class="cmdbar">
-      <div class="cmdbar-inner">
-        <button class="btn btn-icon mob-menu-btn" id="btn-mob-menu" aria-label="打开导航菜单"></button>
-        <a class="mob-brand" href="#radar" data-nav="radar">EDGE RADAR</a>
-        <label class="search-field" aria-label="搜索项目">
-          <span id="ico-search"></span>
-          <input id="search-input" type="search" placeholder="搜索芯片、场景、仓库名（如 ESP32 离线语音）" autocomplete="off">
-          <span class="keycap mono">⌘K</span>
-        </label>
-        <div class="cmd-right">
-          <button class="switch-btn" id="sw-offline" aria-pressed="false" title="仅显示纯离线本地推理项目"></button>
-          <button class="switch-btn mob-hide" id="sw-vibe" aria-pressed="false" title="仅显示硬件 MCP / Vibe Coding 项目"></button>
-          <button class="btn mob-hide" id="btn-submit"></button>
-          <button class="btn btn-icon" id="btn-theme" aria-label="切换深浅主题" title="切换深浅主题"></button>
-        </div>
-      </div>
-    </header>
-
-    <div class="mob-hw-bar" id="mob-hw-bar"></div>
-    <main class="content" id="main-content">
-      <div class="empty-sheet"><p class="mono" style="margin:0">LOADING SPEC DATA…</p></div>
-    </main>
-  </div>
-
-  <!-- Slide-Over Datasheet Drawer -->
-  <div class="drawer-mask" id="drawer-mask"></div>
-  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-    <div class="drawer-top">
-      <span class="mono" style="font-size:12px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="drawer-slug"></span>
-      <div style="display:flex;align-items:center;gap:6px">
-        <button class="btn btn-sm" id="drawer-share"></button>
-        <button class="btn btn-sm" id="drawer-save"></button>
-        <button class="btn btn-icon btn-sm" id="drawer-close" aria-label="关闭"></button>
-      </div>
-    </div>
-    <div class="drawer-scroll" id="drawer-scroll"></div>
-    <div class="drawer-foot" id="drawer-foot"></div>
-  </aside>
-
-  <!-- Modal -->
-  <div class="modal-mask" id="modal-mask">
-    <div class="modal-box" role="dialog" aria-modal="true" id="modal-box"></div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <input type="file" id="import-file" accept=".json,application/json" hidden>
-</div>
-
-<script src="assets/icons.js"></script>
-<script src="assets/app.js"></script>
+  <header><div class="wrap">
+    <a class="brand" href="#today"><img src="assets/radar.svg" width="40" height="40" alt="">Edge Radar<small>端侧开源日报</small></a>
+    <nav aria-label="主导航">
+      <a class="key" href="#today">今日精选</a>
+      <a class="key" href="#archive">往期归档</a>
+      <button class="key" id="search" aria-label="检索往期精选" aria-keyshortcuts="/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>/</kbd>
+      </button>
+    </nav>
+  </div></header>
+  <main class="wrap" tabindex="-1"><p role="status">正在翻开日报…</p><noscript>请启用 JavaScript 阅读日报。</noscript></main>
+  <footer class="wrap"><b>Edge Radar</b>端侧 AI 与智能硬件开源精选</footer>
 </body>
 </html>

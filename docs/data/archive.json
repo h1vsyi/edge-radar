@@ -1,0 +1,178 @@
+[
+  {
+    "date": "2026-12-29",
+    "title": "窗外一声鸟鸣，墙上多了一只鸟",
+    "items": [
+      {
+        "repo": "arnegiacomo/fugleramme",
+        "category": "智能硬件",
+        "chips": [
+          "树莓派"
+        ],
+        "title": "Fugleramme 会听鸟鸣的画框",
+        "hook": "鸟种换了，墨水屏上的老图鉴才翻页。",
+        "hardware": "作者用树莓派 5、麦克风和 Inky Impression 墨水屏，也可在旧电脑上用浏览器看。"
+      },
+      {
+        "repo": "lokutor-ai/oido",
+        "category": "语音交互",
+        "chips": [
+          "ESP32"
+        ],
+        "title": "Oído 在单片机上听写整句话",
+        "hook": "说一句事先没写进指令表的英文，板子也能把它记下来。",
+        "hardware": "ESP32-S3，示例板配有 8 MB PSRAM 和 16 MB Flash。"
+      },
+      {
+        "repo": "nejdetkadir/arduino-nano-lm",
+        "category": "端侧推理",
+        "chips": [
+          "Arduino"
+        ],
+        "title": "Arduino Nano 给小镇起名字",
+        "hook": "在只有 2 KB 内存的板子上，逐字拼出虚构的土耳其地名。",
+        "hardware": "Arduino Nano，作者在 ATmega328PB 兼容板上测试。"
+      },
+      {
+        "repo": "BevinV/myna-ocr",
+        "category": "机器视觉",
+        "chips": [
+          "CPU"
+        ],
+        "title": "Myna OCR 先看纸页再认字",
+        "hook": "一份 PDF 里既有能复制的正文，又夹着整页扫描件，哪些页需要识别？",
+        "hardware": "普通 CPU，无需独立显卡。"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-28",
+    "title": "挥一下手，客厅就亮了",
+    "items": [
+      {
+        "repo": "zou-shui/MugglesWand",
+        "category": "智能硬件",
+        "chips": [
+          "ESP32"
+        ],
+        "title": "给开灯这件事加个手势",
+        "hook": "在空中画个十字，魔杖就能向 Home Assistant 发出事件。",
+        "hardware": "ESP32-S3 与 ICM42670P 六轴传感器。"
+      },
+      {
+        "repo": "oleost/VisionState",
+        "category": "机器视觉",
+        "chips": [
+          "ESP32"
+        ],
+        "title": "让摄像头看懂车库门",
+        "hook": "门开了一半，普通开关传感器该报开还是关？",
+        "hardware": "Home Assistant 主机与摄像头，可用 ESP32-CAM 采集。"
+      },
+      {
+        "repo": "AydinAdnan/PulseVAD",
+        "category": "语音交互",
+        "chips": [
+          "CPU"
+        ],
+        "title": "PulseVAD 听人何时开口",
+        "hook": "录音笔要省掉空白，首先得知道哪一刻有人在说话。",
+        "hardware": "CPU，具体单片机型号未注明。"
+      },
+      {
+        "repo": "tongchen126/LiteNPU",
+        "category": "开发工具",
+        "chips": [
+          "FPGA"
+        ],
+        "title": "LiteNPU 换模型少等一次综合",
+        "hook": "把计算单元留在 FPGA 上，换网络时只重做模型包。",
+        "hardware": "采用 LiteX 的 FPGA 平台，具体板型按目标配置选择。"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-27",
+    "title": "一张二维码，装下一副嗓子",
+    "items": [
+      {
+        "repo": "Ampixa/sanoTTS",
+        "category": "语音交互",
+        "chips": [
+          "ESP32"
+        ],
+        "title": "sanoTTS 的纸上声音",
+        "hook": "扫进来的是合成声音的权重，想听哪句话可以自己填。",
+        "hardware": "ESP32-S3，可先用浏览器试听。"
+      },
+      {
+        "repo": "Xtardy/tinypawn",
+        "category": "端侧推理",
+        "chips": [
+          "ESP8266",
+          "ESP32"
+        ],
+        "title": "TinyPawn 下棋凭直觉",
+        "hook": "扫一遍棋盘，挑分数最高的合法走法，落子。",
+        "hardware": "ESP8266，另有 ESP32-S3 版本。"
+      },
+      {
+        "repo": "boraiks/circuitplan.com",
+        "category": "开发工具",
+        "chips": [
+          "浏览器"
+        ],
+        "title": "CircuitPlan 帮你找对插孔",
+        "hook": "从原理图到面包板，每一条引脚都落到具体的孔位。",
+        "hardware": "浏览器，具体开发板未注明。"
+      },
+      {
+        "repo": "IPADS-SAI/Mobiinfer-Android",
+        "category": "端侧推理",
+        "chips": [
+          "骁龙",
+          "Android"
+        ],
+        "title": "MobiInfer 把专家模型带到手机",
+        "hook": "手机上跑 MoE，读完长问题和吐出第一个字是两件事。",
+        "hardware": "Android 手机，仓库列有骁龙 8 Elite Gen 5 的测试。"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-26",
+    "title": "代码写完了，桌上响了一声铃",
+    "items": [
+      {
+        "repo": "jamro/tiny-engineer",
+        "category": "智能硬件",
+        "chips": [
+          "ESP32"
+        ],
+        "title": "Tiny Engineer 替你盯着终端",
+        "hook": "读文件时左右张望，写代码时低头敲键盘，干完活就摇铃。",
+        "hardware": "ESP32-C3、舵机、OLED 屏和扬声器，另需主控板和打印件。"
+      },
+      {
+        "repo": "arwidcool/BetterSPICE",
+        "category": "开发工具",
+        "chips": [
+          "浏览器"
+        ],
+        "title": "BetterSPICE 让导线显出电压",
+        "hook": "拖动电阻值，线的颜色和表示电流的小点跟着变。",
+        "hardware": "浏览器或 Windows、macOS、Linux 电脑。"
+      },
+      {
+        "repo": "lotvulture/lotvulture",
+        "category": "机器视觉",
+        "chips": [
+          "CPU"
+        ],
+        "title": "Lot Vulture 守着停车位",
+        "hook": "树影扫过白线，车位状态要不要跟着变？",
+        "hardware": "社区版使用 CPU 推理，可接入 RTSP 摄像头。"
+      }
+    ]
+  }
+]
