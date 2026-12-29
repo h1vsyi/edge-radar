@@ -23,7 +23,7 @@
 
 3. 在盒子私有目录创建 `~/.config/edge-radar/env`，按需填入 `LLM_API_KEY='…'`、`LLM_BASE_URL='…'`、`LLM_MODEL='…'`。每行一个 shell 变量。用 `chmod 600 ~/.config/edge-radar/env` 限制访问。密钥不放进 Git、命令历史或 cron。缺少密钥时只使用储备稿。
 
-4. 在仓库中运行以下命令。安装程序保留其他定时任务，单独创建 `~/.termux/boot/20-edge-radar` 启动 crond。重复执行不增加相同任务。
+4. 在仓库中运行以下命令。安装程序保留其他定时任务，单独创建 `~/.termux/boot/05-edge-radar` 启动 crond。重复执行不增加相同任务。
 
    ```sh
    bash scripts/install-cron.sh
