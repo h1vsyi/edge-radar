@@ -1,25 +1,32 @@
-# Edge Radar · 端侧 AI 开源项目雷达
+# Edge Radar · 端侧开源日报
 
-[项目库](https://rss.chenpinyi.tech/) · [RSS](https://rss.chenpinyi.tech/projects.xml) · [OPML](https://rss.chenpinyi.tech/edge.opml)
+[今日精选](https://rss.chenpinyi.tech/) · [往期归档](https://rss.chenpinyi.tech/#archive)
 
-面向有开发板、正在选择技术路线的嵌入式开发者。一次典型使用是选择 ESP32，搜索「离线语音」，对照项目说明判断算力和联网要求，再到源仓库确认具体开发板支持。
+每天读 3–6 个端侧 AI 与智能硬件项目。用左右方向键翻期，用 `/` 检索。归档可以组合关键词、方向、芯片，分享链接保留筛选条件。日期、星标和硬件说明以收录时为准。
 
-## 产品取舍
+## 本地预览
 
-| 优先级 | 要解决的问题 | 交互与检验 |
-|---|---|---|
-| 1 | 热门仓库偏离硬件方向 | 保留专门工具，自动发现要同时命中平台与任务。每周抽查误收项目 |
-| 2 | 仅读英文标题难以选型 | 每项提供中文功能与第一步。构建校验必填字段 |
-| 3 | 常见简称、拼写和型号不同 | 硬件筛选、同义词、单字符容错。用 esp32、eps32 和离线语音做回归 |
-| 4 | 比较方案时要开很多页面 | 同屏比较最多三项的用途、平台和上手建议。芯片系列不保证某块板可用 |
-| 5 | 找回项目、持续跟踪版本 | 浏览器本地收藏、版本动态、RSS。无登录和跨设备同步 |
+使用 Python 3.9+ 标准库。发布端另需 Git，前端无需打包。
 
-假设是用户能在一分钟内选出两个候选。可邀请开发者用自己的硬件任务试用，记录找到候选用时、错误匹配和点击原仓库的理由。当前无跟踪脚本，也没有虚构使用数据。后续优先补带板型、固件版本、内存和复测步骤的实测记录，再评估引入模型检索的收益和成本。
+```sh
+python3 -m pipeline.daily verify
+python3 -m unittest discover -s tests -v
+python3 -m http.server 8097 --bind 127.0.0.1 --directory docs
+```
 
-## 自动维护
+打开 [本地日报](http://127.0.0.1:8097/)。`python3 -m pipeline.daily discover` 可单独抽查真实候选，不调用模型、不写期刊。
 
-GitHub Actions 每日北京时间 06:27 计划运行，也可手动运行 Refresh radar。抓取仓库元数据、搜索新候选和读取 GitHub Releases。自动匹配要求近期有推送、至少 50 星、非分叉和未归档，按仓库去重。自动简介按英文或中文简介关键词套用场景说明，详情页标明来源。版本使用发布源更新时间，数字标签筛选会漏掉非标准版本。
+## 发刊与补发
 
-catalog.txt 按行维护项目。字段依次是 GitHub 仓库、名称、分类、硬件、简介、上手建议、关键词，用竖线分开。snapshot.json 为首次发布的回退数据，接口报错时个别项目数据可能较旧。公开站与私人 FreshRSS 独立，私人订阅不会自动公开。
+- 北京时间 07:00 由 [Termux 任务](scripts/HK1.md) 首发。07:45 [Actions](.github/workflows/digest.yml) 定时巡检，也可在 main 上手动运行。两端都用 `python3 -m pipeline.daily push`。main 上的内容推送只做测试与部署。
+- 每次从远端 main 建临时工作树，先校验历史。当天已有合格期刊就跳过采编。新一期与索引、已发记录一起提交，推送冲突会重新读取远端后重试一次。部署任务重新检出 main，只上传 `docs/`。
+- 选品轮换六组 GitHub 查询，按星数和增长速度初排。排除分叉、归档、无许可证信息、低代码量、教程与作业等。只用公开 README 片段，候选缓存在本机 SQLite，保留 21 天。可选 `GITHUB_TOKEN` 供 GitHub API 读取公开仓库。
+- 配置模型后，一次采编尝试最多调用两次模型，分别用于严选写稿和独立复核。脚本另核对来源、原文引证、硬件标签、数值、中文套话和多样性。机器检查无法保证语义完全准确，建议定期对照原仓库抽查。
+- 当密钥缺失、候选不足或稿件未通过时，按顺序使用 [人工核过的整期储备](data/reserve.json)。已用稿无需删除。余量用 `verify` 查看，耗尽且无合格新稿时任务会报错，保留现站。
+- `docs/data/issues/YYYY-MM-DD.json` 是正文源文件。`docs/data/index.json`、`archive.json` 和全历史 [去重表](data/published.json) 必须与正文逐条一致。按仓库全名忽略大小写去重。验证失败时先修复数据，再手动运行工作流。
 
-本地用 python3 build.py --local、python3 verify.py 和 python3 -m http.server 8097 --directory docs 测试。在线构建需要已认证的 GitHub CLI。工作流只发布 docs，未使用付费模型或第三方分析服务。
+## 模型配置
+
+在 [Actions Secrets](https://github.com/h1vsyi/edge-radar/settings/secrets/actions) 设置 `LLM_API_KEY`。默认访问 `https://api.openai.com/v1`，模型为 `gpt-4.1-mini`。使用其他服务时同时配置 `LLM_BASE_URL` 和 `LLM_MODEL`，可放 Secrets 或 Variables。地址须为 HTTPS，服务需支持 OpenAI 兼容的 `/chat/completions` 与 JSON 对象响应。模型只接收候选项目信息、公开 README 片段和稿件。
+
+盒子单独读取本地配置。要让首发和补发都能生成新稿，请在两端分别配置。若只配置 Actions，盒子仍会优先使用储备，直到储备用完。

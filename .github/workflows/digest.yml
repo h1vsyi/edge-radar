@@ -1,39 +1,60 @@
-name: Deploy Edge Radar v2
+name: Edge Radar daily
 on:
   push:
-    branches:
-      - main
-    paths:
-      - 'docs/**'
-      - 'data/**'
-      - 'pipeline/**'
-      - '.github/workflows/digest.yml'
+    branches: [main]
+    paths: ['docs/**', 'pipeline/**', 'data/**', 'tests/**', '.github/workflows/digest.yml']
   schedule:
-    - cron: '27 22 * * *'
+    - cron: '45 23 * * *' # 07:45 Asia/Shanghai
   workflow_dispatch:
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
-  group: pages
+  group: edge-radar-pages
   cancel-in-progress: false
+
 jobs:
-  deploy:
+  daily:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - run: python3 -m unittest discover -s tests -v
+      - name: Check today and fill a missed edition
+        if: github.event_name != 'push'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL || vars.LLM_MODEL }}
+        run: python3 -m pipeline.daily push
+
+  deploy:
+    needs: daily
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.release.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - name: Verify Edge Radar v2 static site and feeds
-        run: |
-          python3 pipeline/verify.py
-          node --check docs/assets/icons.js
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - run: |
+          python3 -m pipeline.daily verify
           node --check docs/assets/app.js
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - id: release
+        uses: actions/deploy-pages@v5
