@@ -48,21 +48,35 @@ class Quality(unittest.TestCase):
         with self.assertRaises(ValueError):
             edition.validate(dict(self.draft, items=self.draft["items"][:2]), set())
 
+    def test_flash_json(self):
+        env = dict(LLM_MODEL="deepseek-flash", LLM_API_KEY="test",
+                   LLM_BASE_URL="https://api.deepseek.com/")
+        result = {"choices": [{"message": {"content": '{"approved":true}'}}]}
+        with patch.dict(os.environ, env), patch.object(editor, "request", return_value=result) as call:
+            self.assertTrue(editor.chat(editor.AUDIT, {})["approved"])
+            url, _, body = call.call_args.args
+            self.assertEqual(url, "https://api.deepseek.com/chat/completions")
+            self.assertEqual(body["model"], "deepseek-flash")
+            self.assertEqual(body["response_format"]["type"], "json_object")
+            self.assertEqual(body["thinking"]["type"], "disabled")
+
     def test_model_boundary(self):
         draft = copy.deepcopy(self.draft)
         date = draft.pop("date")
         pool = []
         for item in draft["items"]:
-            item["evidence"] = item["hardware"] + " " + " ".join(item["chips"])
-            pool.append(dict(repo=item["repo"], stars=item.pop("stars"), readme=item["evidence"]))
-        with patch.object(editor, "chat", side_effect=[copy.deepcopy(draft), {"approved": True}]):
+            source = item["hardware"] + " " + " ".join(item["chips"])
+            pool.append(dict(repo=item["repo"], stars=item.pop("stars"), readme=source))
+        audit = dict(approved=[p["repo"] for p in pool], title=draft["title"], lead=draft["lead"])
+        draft["items"].insert(0, {"repo": "unknown/invalid"})
+        with patch.object(editor, "chat", side_effect=[draft, audit]):
             self.assertEqual(editor.edit(date, pool, {}), self.draft)
-        with patch.object(editor, "chat", side_effect=[copy.deepcopy(draft), {"approved": False}]):
+        with patch.object(editor, "chat", side_effect=[draft, {"approved": []}]):
             with self.assertRaises(ValueError):
                 editor.edit(date, pool, {})
-        for extra in ("64 GB", "120 FPS", "RK3588", "ESP32-S9"):
+        for extra in ("64 GB", "120 FPS", "蓝牙耳机", "RK3588", "ESP32-S9"):
             bad = copy.deepcopy(draft)
-            bad["items"][0]["review"] += extra
+            bad["items"][1]["review"] += extra
             with patch.object(editor, "chat", return_value=bad):
                 with self.assertRaises(ValueError):
                     editor.edit(date, pool, {})

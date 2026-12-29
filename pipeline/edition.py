@@ -42,6 +42,25 @@ def prose(text, low, high):
             not BANNED.search(text) and re.search("[一-鿿]", text), "检查文案长度、中文或套话")
 
 
+def validate_item(item):
+    require(set(item) == set(LIMITS) | {"repo", "stars", "chips", "category", "points"}, "项目字段错误")
+    name = item["repo"].casefold()
+    require(REPO.fullmatch(name) and name.split("/")[1] not in (".", ".."), "非法仓库名")
+    require(type(item["stars"]) is int and item["stars"] >= 10, "星数过低")
+    require(item["category"] in CATEGORIES, "未知分类")
+    chips = item["chips"]
+    require(isinstance(chips, list) and 1 <= len(chips) <= 3 and
+            all(re.fullmatch(r"[\w .+-]{1,24}", c) and c.strip() for c in chips), "芯片标签错误")
+    for key, bounds in LIMITS.items():
+        prose(item[key], *bounds)
+    require(len(re.findall("[。！？]", item["review"])) in (2, 3), "短评须有两到三句")
+    points = item["points"]
+    require(isinstance(points, list) and 2 <= len(points) <= 3 and len(set(points)) == len(points), "看点重复或不足")
+    for point in points:
+        prose(point, 6, 105)
+    return name
+
+
 def validate(issue, used):
     require(set(issue) == {"date", "title", "lead", "items"}, "期刊字段不完整")
     require(dt.date.fromisoformat(issue["date"]).isoformat() == issue["date"], "日期无效")
@@ -51,23 +70,9 @@ def validate(issue, used):
     require(isinstance(items, list) and 3 <= len(items) <= 6, "每期须有 3–6 项")
     seen = set()
     for item in items:
-        require(set(item) == set(LIMITS) | {"repo", "stars", "chips", "category", "points"}, "项目字段错误")
-        name = item["repo"].casefold()
-        require(REPO.fullmatch(name) and name.split("/")[1] not in (".", ".."), "非法仓库名")
+        name = validate_item(item)
         require(name not in used and name not in seen, "重复推荐 " + name)
         seen.add(name)
-        require(type(item["stars"]) is int and item["stars"] >= 10, "星数过低")
-        require(item["category"] in CATEGORIES, "未知分类")
-        chips = item["chips"]
-        require(isinstance(chips, list) and 1 <= len(chips) <= 3 and
-                all(re.fullmatch(r"[\w .+-]{1,24}", c) and c.strip() for c in chips), "芯片标签错误")
-        for key, bounds in LIMITS.items():
-            prose(item[key], *bounds)
-        require(len(re.findall("[。！？]", item["review"])) in (2, 3), "短评须有两到三句")
-        points = item["points"]
-        require(isinstance(points, list) and 2 <= len(points) <= 3 and len(set(points)) == len(points), "看点重复或不足")
-        for point in points:
-            prose(point, 6, 105)
     require(len({p["category"] for p in items}) >= 2 and
             len({c for p in items for c in p["chips"]}) >= 2, "请分散方向和平台")
     return seen
