@@ -1,42 +1,7 @@
-/* Edge Radar v3 · Neobrutalism (Gumroad-Inspired) Starter Tokens
- * Note for Coding Agent: These tokens establish the visual direction and contrast floor.
- * Feel free to refine shades, spacing, motion, or add dark/extra component tokens within this aesthetic.
- */
-
-:root {
-  /* Layer 1: Primitives */
-  --nb-paper: #F4F4F0;
-  --nb-white: #FFFFFF;
-  --nb-black: #000000;
-  --nb-ink-body: #242423;
-  --nb-ink-muted: #52524E;
-
-  --nb-pink: #FF90E8;
-  --nb-yellow: #FFC900;
-  --nb-mint: #98E2C6;
-  --nb-blue: #90A8ED;
-  --nb-coral: #FF7A59;
-  --nb-cream: #FFF8D6;
-
-  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-
-  /* Layer 2: Semantics */
-  --bg-page: var(--nb-paper);
-  --bg-card: var(--nb-white);
-  --bg-note: var(--nb-cream);
-
-  --text-primary: var(--nb-black);
-  --text-body: var(--nb-ink-body);
-  --text-muted: var(--nb-ink-muted);
-
-  --border-ink: 2px solid var(--nb-black);
-  --shadow-sm: 3px 3px 0 var(--nb-black);
-  --shadow-md: 5px 5px 0 var(--nb-black);
-  --shadow-lg: 6px 6px 0 var(--nb-black);
-
-  /* Layer 3: Component Defaults */
-  --radius-card: 6px;
-  --radius-btn: 4px;
-  --content-max: 840px;
+:root{
+  --surface:#e8e8e8;--ink:#162d44;--body:#293e50;--muted:#485d70;--blue:#195d8c;
+  --lift:10px 10px 24px #c9c9c9c7,-10px -10px 24px #fffD;
+  --control:4px 4px 9px #c6c6c6,-4px -4px 9px #fff;
+  --in:inset 3px 3px 7px #c9c9c9,inset -3px -3px 7px #ffffffd9;
+  --mono:ui-monospace,'SF Mono',Menlo,monospace
 }
