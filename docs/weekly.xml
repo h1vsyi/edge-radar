@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0"><channel><title>Edge Radar 雷达周刊</title><link>https://rss.chenpinyi.tech/#weekly</link><description>每周一期精选端侧 AI 与智能硬件开源新星微刊</description><lastBuildDate>Tue, 29 Dec 2026 15:09:56 +0800</lastBuildDate><item><title>Edge Radar 周刊 #01：5 美元跑离线语音，Vibe Coding 正式进军硬件</title><link>https://rss.chenpinyi.tech/#weekly/2026-W52</link><guid>https://rss.chenpinyi.tech/#weekly/2026-W52</guid><description>这是 Edge Radar v2 改版后的创刊周刊。过去一轮我们扫描了 1,100+ 端侧开源候选仓库，有两个趋势格外鲜明：一是模型极限压缩正在打破“MCU 只能做简单唤醒”的天花板（5 美元 ESP32-S3 跑开放词表语音、36 KB Transformer 进无线键盘、2 KB RAM 跑语言模型）；二是 MCP 与 Claude Code Skill 正在跨出纯软件圈，直接介入 3D 打印机器狗调步态、文本编译 PCB 与操控真机 iPhone。本期挑出 6 个最值得立刻翻代码的新星。
+
+本期收录：
+- Oído ESP32-S3 离线语音识别 (lokutor-ai/oido): 5美元ESP32-S3芯片上跑通的开源离线语音转文字
+- ESP32 iPhone Agent (onehumanbeing/esp32-iphone-agent): 用7美元ESP32让AI直接操作真机iPhone
+- GPT-T9 (Rainy 75 键盘大模型) (extremecodetv/rainy75-predict): 把 36 KB Transformer 塞进无线键盘固件，敲字时离线点亮下三个预测键。
+- itwalks 3D 打印机器狗 (abdumutalipabay0/itwalks): 开源 3D 打印四足机器狗，自带 Claude Code 技能在仿真里自动改结构、调步态。
+- Nihilo 硬件编译器 (h5box/Nihilo): 面向 AI Agent 的文本硬件编译器：同时描述电路、固件、PCB 和外壳并编译出制造文件。
+- Arduino Nano Transformer 语言模型 (nejdetkadir/arduino-nano-lm): 在仅 2KB 内存的经典单片机上完美运行 1.3 万参数微型 Transformer</description></item></channel></rss>

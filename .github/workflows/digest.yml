@@ -1,5 +1,13 @@
-name: Refresh radar
+name: Deploy Edge Radar v2
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/**'
+      - 'data/**'
+      - 'pipeline/**'
+      - '.github/workflows/digest.yml'
   schedule:
     - cron: '27 22 * * *'
   workflow_dispatch:
@@ -7,19 +15,25 @@ permissions:
   contents: read
   pages: write
   id-token: write
-concurrency: pages
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
-  refresh:
+  deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 8
-    environment: github-pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 build.py
-        env:
-          GH_TOKEN: ${{ github.token }}
-      - run: python3 verify.py && node --check docs/app.js
+      - name: Verify Edge Radar v2 static site and feeds
+        run: |
+          python3 pipeline/verify.py
+          node --check docs/assets/icons.js
+          node --check docs/assets/app.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
-      - uses: actions/deploy-pages@v4
+      - id: deployment
+        uses: actions/deploy-pages@v4

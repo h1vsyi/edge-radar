@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+.env
+data/radar.db
+data/radar.db-wal
+data/radar.db-shm
+data/prefiltered_candidates.json
+data/readme_cache/
+data/inspection_report.md

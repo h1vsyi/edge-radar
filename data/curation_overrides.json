@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-29T13:45:00+08:00",
+  "decisions": {
+    "lokutor-ai/oido": {
+      "status": "featured",
+      "curation_badge": "editor_pick",
+      "weekly_id": "2026-W52",
+      "editor_note": "2026 年底最让人眼前一亮的 TinyML 语音突破之一：把原本以为必须树莓派才能跑的开放词表 ASR 压进了 5 美元的 ESP32-S3。"
+    },
+    "onehumanbeing/esp32-iphone-agent": {
+      "status": "featured",
+      "curation_badge": "editor_pick",
+      "weekly_id": "2026-W52",
+      "editor_note": "用最便宜的单片机补齐软件生态最难绕开的物理交互缺口，堪称今年最出圈的硬件 + Agent 脑洞。"
+    },
+    "extremecodetv/rainy75-predict": {
+      "status": "featured",
+      "curation_badge": "editor_pick",
+      "weekly_id": "2026-W52",
+      "editor_note": "极客精神拉满的 HelloGitHub 级作品——不求参数大，只求把 AI 严丝合缝嵌进日常实体工具里。"
+    },
+    "abdumutalipabay0/itwalks": {
+      "status": "featured",
+      "curation_badge": "editor_pick",
+      "weekly_id": "2026-W52",
+      "editor_note": "AI 不止在写固件代码，已经开始通过仿真闭环改物理结构了——Vibe Coding × 机器人的绝佳样本。"
+    },
+    "h5box/Nihilo": {
+      "status": "featured",
+      "curation_badge": "freshrss_pick",
+      "weekly_id": "2026-W52",
+      "editor_note": "硬件版 Infrastructure as Code：当硬件定义变成纯文本编译产物，AI 造硬件的门槛被彻底改写。"
+    },
+    "nejdetkadir/arduino-nano-lm": {
+      "status": "featured",
+      "curation_badge": "editor_pick",
+      "weekly_id": "2026-W52",
+      "editor_note": "2 KB 内存跑 Transformer——最好的技术科普永远是能烧进十块钱开发板的活代码。"
+    },
+    "FlashCat-Jordan/Flashduck": {
+      "status": "featured",
+      "curation_badge": "editor_pick"
+    },
+    "badirj/lithium": {
+      "status": "approved",
+      "curation_badge": "freshrss_pick"
+    },
+    "jon-lange/clank-bot": {
+      "status": "approved",
+      "curation_badge": "freshrss_pick"
+    },
+    "drjazz2099/ptt-rotary-assistant": {
+      "status": "approved",
+      "curation_badge": "freshrss_pick"
+    },
+    "basionwang-bot/mosen": {
+      "status": "rejected"
+    },
+    "HuaTechnology/huakuo-valorant-yolo-aim-helper": {
+      "status": "rejected"
+    },
+    "tapveo/core": {
+      "status": "approved",
+      "override": {
+        "one_liner": "6.8ms 本地视觉 + 71Hz 物理 HID，借 ESP32 控未越狱 iPhone。"
+      }
+    },
+    "hejianglin2001/rk3588-ai-vision-pipeline": {
+      "status": "approved",
+      "override": {
+        "one_liner": "RK3588 C++ 实时视觉管线，30FPS 零卡顿 RGA 缩放与 INT8 NPU 推理。"
+      }
+    }
+  }
+}

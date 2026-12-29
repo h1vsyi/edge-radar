@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "description": "Edge Radar 分赛道 GitHub 发现查询配置（继承并优化原 18 组搜索词）",
+  "queries": [
+    {"id": "esp32-ai", "query": "esp32 AI", "window_days": 180, "sort": "stars", "min_stars": 3, "track_hint": "hardware-bot"},
+    {"id": "esp32-voice", "query": "esp32 voice", "window_days": 60, "sort": "updated", "min_stars": 2, "track_hint": "voice"},
+    {"id": "tinyml", "query": "tinyml", "window_days": 180, "sort": "stars", "min_stars": 3, "track_hint": "runtime"},
+    {"id": "rk3588", "query": "rk3588", "window_days": 180, "sort": "stars", "min_stars": 3, "track_hint": "edge-llm"},
+    {"id": "jetson-ai", "query": "jetson AI", "window_days": 60, "sort": "updated", "min_stars": 2, "track_hint": "vision"},
+    {"id": "raspberry-pi-ai", "query": "raspberry-pi AI", "window_days": 180, "sort": "stars", "min_stars": 3, "track_hint": "vision"},
+    {"id": "edge-ai", "query": "edge-ai", "window_days": 180, "sort": "stars", "min_stars": 3, "track_hint": "runtime"},
+    {"id": "mcu-mcp", "query": "microcontroller MCP", "window_days": 60, "sort": "updated", "min_stars": 2, "track_hint": "vibe-hw"},
+    {"id": "embedded-ai", "query": "embedded AI", "window_days": 180, "sort": "stars", "min_stars": 3, "track_hint": "runtime"},
+    {"id": "on-device-inference", "query": "on-device inference", "window_days": 180, "sort": "stars", "min_stars": 3, "track_hint": "edge-llm"},
+    {"id": "esp32-mcp", "query": "esp32 MCP", "window_days": 60, "sort": "updated", "min_stars": 2, "track_hint": "vibe-hw"},
+    {"id": "stm32-ai", "query": "stm32 AI", "window_days": 180, "sort": "stars", "min_stars": 3, "track_hint": "runtime"},
+    {"id": "ros2-vlm", "query": "ros2 VLM", "window_days": 180, "sort": "stars", "min_stars": 2, "track_hint": "hardware-bot"},
+    {"id": "esp32-robot", "query": "esp32 robot", "window_days": 60, "sort": "updated", "min_stars": 2, "track_hint": "hardware-bot"},
+    {"id": "tflite", "query": "tflite", "window_days": 180, "sort": "stars", "min_stars": 3, "track_hint": "runtime"},
+    {"id": "npu-inference", "query": "npu inference", "window_days": 180, "sort": "stars", "min_stars": 3, "track_hint": "edge-llm"},
+    {"id": "rpi-yolo", "query": "raspberry pi yolo", "window_days": 60, "sort": "updated", "min_stars": 2, "track_hint": "vision"},
+    {"id": "arduino-ai", "query": "arduino AI", "window_days": 180, "sort": "stars", "min_stars": 3, "track_hint": "hardware-bot"},
+    {"id": "hardware-claude-skill", "query": "claude code hardware OR pcb OR esp32", "window_days": 120, "sort": "stars", "min_stars": 2, "track_hint": "vibe-hw"},
+    {"id": "offline-asr-mcu", "query": "offline speech recognition esp32 OR raspberry pi", "window_days": 180, "sort": "stars", "min_stars": 2, "track_hint": "voice"}
+  ]
+}

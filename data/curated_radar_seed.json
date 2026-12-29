@@ -1,0 +1,1180 @@
+[
+  {
+    "id": "espressif/esp-who",
+    "title": "ESP-WHO",
+    "cat": "vision",
+    "hw": [
+      "ESP32-S3",
+      "ESP32"
+    ],
+    "run_mode": "offline",
+    "hw_req": "ESP32-S3 + 摄像头模组",
+    "one_liner": "乐鑫官方嵌入式视觉应用框架，在 ESP32 摄像头端直接完成人脸检测、识别与猫脸识别。",
+    "summary": "利用摄像头做人脸检测和识别，提供从图像采集到推理的开发板示例。",
+    "highlights": [
+      "从摄像头采集到推理输出完整板级示例",
+      "纯本地离线执行，适配多款 ESP-EYE/S3-EYE 板卡",
+      "基于 ESP-DL 底层算子加速"
+    ],
+    "tip": "先检查分支支持的板型与摄像头，优先跑通人脸检测。",
+    "editor_note": "",
+    "original_desc": "Face detection and recognition framework",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 2197,
+    "created": "2019-01-16",
+    "pushed": "2026-11-04",
+    "language": "C++",
+    "license": "NOASSERTION",
+    "topics": [
+      "视觉",
+      "人脸",
+      "乐鑫"
+    ],
+    "release": {
+      "tag": "v1.1.0",
+      "date": "2025-03-25",
+      "url": "https://github.com/espressif/esp-who/releases/tag/v1.1.0"
+    }
+  },
+  {
+    "id": "espressif/esp-detection",
+    "title": "ESP-Detection",
+    "cat": "vision",
+    "hw": [
+      "ESP32-S3",
+      "ESP32-P4",
+      "ESP32"
+    ],
+    "run_mode": "offline",
+    "hw_req": "ESP32-S3 / P4 + 摄像头",
+    "one_liner": "将轻量化 YOLO 目标检测带到 ESP 系列芯片，在摄像头端直接框出画面目标。",
+    "summary": "将轻量化 YOLO 检测模型带到 ESP 系列芯片，适合在摄像头端直接找出画面里的目标。",
+    "highlights": [
+      "乐鑫官方 YOLO 轻量化端侧检测工程",
+      "提供训练、量化导出到板端部署完整流程",
+      "适合低功耗边缘监控与识别原型"
+    ],
+    "tip": "用官方权重测量推理耗时，再决定是否降低输入尺寸。",
+    "editor_note": "",
+    "original_desc": "Lightweight real-time object detection on ESP series chips, based on Ultralytics YOLOv11",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 188,
+    "created": "2024-06-18",
+    "pushed": "2026-03-05",
+    "language": "Python",
+    "license": "AGPL-3.0",
+    "topics": [
+      "目标检测",
+      "yolo",
+      "乐鑫"
+    ],
+    "release": null
+  },
+  {
+    "id": "espressif/esp-ppq",
+    "title": "ESP-PPQ",
+    "cat": "runtime",
+    "hw": [
+      "ESP32-S3",
+      "ESP32-P4",
+      "ESP32"
+    ],
+    "run_mode": "host_tool",
+    "hw_req": "开发机 Python 量化环境",
+    "one_liner": "乐鑫官方离线神经网络量化工具，为 ESP-DL 自动生成低误差 INT8/INT16 模型。",
+    "summary": "在开发机上对神经网络做离线量化，为 ESP-DL 生成可部署的模型。",
+    "highlights": [
+      "直接输出 ESP-DL 兼容量化格式",
+      "支持校准集精度分析与逐层误差对比",
+      "乐鑫官方持续迭代"
+    ],
+    "tip": "准备能代表真实场景的校准数据，量化前后比较输出误差。",
+    "editor_note": "",
+    "original_desc": "PPL Quantization Tool (PPQ) is a powerful offline neural network quantization tool.",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 51,
+    "created": "2024-07-02",
+    "pushed": "2026-12-23",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "topics": [
+      "乐鑫",
+      "模型转换",
+      "int8"
+    ],
+    "release": {
+      "tag": "1.3.18",
+      "date": "2026-12-23",
+      "url": "https://github.com/espressif/esp-ppq/releases/tag/1.3.18"
+    }
+  },
+  {
+    "id": "dusty-nv/jetson-inference",
+    "title": "Jetson Inference",
+    "cat": "vision",
+    "hw": [
+      "Jetson"
+    ],
+    "run_mode": "offline",
+    "hw_req": "NVIDIA Jetson + TensorRT",
+    "one_liner": "Jetson 端侧视觉经典教程与 TensorRT 示例库，覆盖分类、目标检测、分割与姿态估计。",
+    "summary": "在 NVIDIA Jetson 上用 TensorRT 运行图像分类、目标检测与语义分割示例。",
+    "highlights": [
+      "TensorRT 加速，内置摄像头与视频流管线",
+      "同时支持 C++ 与 Python 调用",
+      "Jetson 新手跑通端侧视觉的首选参考"
+    ],
+    "tip": "按 JetPack 版本选择安装方式，用静态图片确认推理结果。",
+    "editor_note": "",
+    "original_desc": "Hello AI World guide to deploying deep-learning inference networks and deep vision primitives with TensorRT and NVIDIA Jetson.",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 9049,
+    "created": "2016-12-16",
+    "pushed": "2025-10-16",
+    "language": "C++",
+    "license": "MIT",
+    "topics": [
+      "英伟达",
+      "摄像头"
+    ],
+    "release": null
+  },
+  {
+    "id": "kisaragi-mochi/stackchan-mcp",
+    "title": "Stack-chan MCP",
+    "cat": "vibe-hw",
+    "hw": [
+      "ESP32-S3",
+      "ESP32"
+    ],
+    "run_mode": "hybrid",
+    "hw_req": "M5Stack Stack-chan 桌面机器人",
+    "one_liner": "通过 MCP 让 AI 助手直接驱动 Stack-chan 桌面机器人的表情、语音和舵机动作。",
+    "summary": "通过 MCP 让 AI 助手调用桌面机器人提供的交互功能，探索对话与实体动作联动。",
+    "highlights": [
+      "将开源桌面机器人封装为标准 MCP 工具",
+      "探索 AI 助手对话与实体表情/动作联动",
+      "适配 M5Stack 生态"
+    ],
+    "tip": "先确认机器人固件和所需服务，再查看可调用的工具列表。",
+    "editor_note": "",
+    "original_desc": "MCP gateway for StackChan (xiaozhi-esp32): bridge any MCP client to a CoreS3 + servo + camera robot",
+    "vibe_coding": true,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 198,
+    "created": "2025-06-10",
+    "pushed": "2026-12-17",
+    "language": "C++",
+    "license": "NOASSERTION",
+    "topics": [
+      "M5Stack",
+      "AI助手"
+    ],
+    "release": {
+      "tag": "v0.21.0",
+      "date": "2026-12-14",
+      "url": "https://github.com/kisaragi-mochi/stackchan-mcp/releases/tag/v0.21.0"
+    }
+  },
+  {
+    "id": "happyme531/open_rknpu2_lm_infer",
+    "title": "Open RKNPU2",
+    "cat": "edge-llm",
+    "hw": [
+      "RK3588"
+    ],
+    "run_mode": "offline",
+    "hw_req": "RK3588 NPU · 需内核 RKNPU2 驱动",
+    "one_liner": "完全开源的瑞芯微 RK3588 NPU 大模型推理引擎，用 Rust 释放板端离线生成能力。",
+    "summary": "利用 RK3588 的 NPU 在板端运行大语言模型，可用来评估瑞芯微平台的本地推理能力。",
+    "highlights": [
+      "全开源实现，打破闭源 RKLLM 黑盒限制",
+      "Rust 编写，直接对接 RKNPU2 驱动",
+      "适合评估 RK3588 板端离线大模型性能"
+    ],
+    "tip": "先查支持的模型架构与驱动，再测量首字延迟和生成速度。",
+    "editor_note": "",
+    "original_desc": "Fully open-source, high-performance LLM inference engine for the RK3588 NPU",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 176,
+    "created": "2026-10-14",
+    "pushed": "2026-12-22",
+    "language": "Rust",
+    "license": "AGPL-3.0",
+    "topics": [
+      "LLM",
+      "瑞芯微",
+      "离线"
+    ],
+    "release": null
+  },
+  {
+    "id": "iamankushpandit/esp_ai",
+    "title": "ESP AI",
+    "cat": "voice",
+    "hw": [
+      "ESP32-S3"
+    ],
+    "run_mode": "offline",
+    "hw_req": "ESP32-S3 (Freenove FNK0104B)",
+    "one_liner": "在单颗 ESP32-S3 上串起离线语音转写、微型语言模型与语音合成，断网也能语音对话。",
+    "summary": "在 ESP32-S3 上串起离线语音转写、小型语言模型与语音合成，让设备断网也能对话。",
+    "highlights": [
+      "端到端全离线语音对话链路（ASR+SLM+TTS）",
+      "直接跑在 ESP32-S3 单芯片上",
+      "附带具体开发板引脚配置参考"
+    ],
+    "tip": "项目针对 Freenove FNK0104B，移植前先核对内存和音频引脚。",
+    "editor_note": "",
+    "original_desc": "Fully offline voice assistant on ESP32-S3 (Freenove FNK0104B): free-form STT, tiny LLM, TTS https://iamankushpandit.github.io/esp_ai/",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 141,
+    "created": "2026-09-19",
+    "pushed": "2026-12-21",
+    "language": "C",
+    "license": "GPL-3.0",
+    "topics": [
+      "本地",
+      "语音助手",
+      "TTS",
+      "LLM"
+    ],
+    "release": null
+  },
+  {
+    "id": "FlashCat-Jordan/Flashduck",
+    "title": "Flashduck",
+    "cat": "hardware-bot",
+    "hw": [
+      "ESP32-S3"
+    ],
+    "run_mode": "hybrid",
+    "hw_req": "ESP32-S3 + 6 舵机 + LVGL 屏幕",
+    "one_liner": "开源 ESP32-S3 六舵机桌面行走机器鸭，自带动画大眼与语音/本地 Agent 双交互。",
+    "summary": "基于 ESP32-S3 的桌面机器鸭，结合六个舵机、眼部动画和语音助手实现互动。",
+    "highlights": [
+      "六舵机实体行走 + LVGL 单眼动态表情",
+      "支持语音助手与 DuckClaw 本地 Agent 双系统",
+      "国产开源项目，中文文档与结构件齐全"
+    ],
+    "tip": "先核对结构件、舵机供电和控制引脚，再验证动作。",
+    "editor_note": "",
+    "original_desc": "闪猫造物Flashduck — an open-source ESP32-S3 desktop duck robot with six servos, a single animated eye, wide-stance walking and two interaction systems (voice assistant / DuckClaw local agent).",
+    "vibe_coding": false,
+    "featured": true,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 208,
+    "created": "2026-10-31",
+    "pushed": "2026-12-03",
+    "language": "C",
+    "license": "MIT",
+    "topics": [
+      "3d-printing",
+      "diy",
+      "duckclaw",
+      "embedded",
+      "esp-idf",
+      "esp32-s3",
+      "flashduck",
+      "lvgl",
+      "robot",
+      "robotics"
+    ],
+    "release": null
+  },
+  {
+    "id": "k2-fsa/sherpa-ncnn",
+    "title": "sherpa-ncnn",
+    "cat": "voice",
+    "hw": [
+      "树莓派",
+      "Android",
+      "NPU/桌面"
+    ],
+    "run_mode": "offline",
+    "hw_req": "ncnn 零依赖 · 低算力设备",
+    "one_liner": "基于 ncnn 的纯离线实时语音转写与 VAD 人声活动检测，轻量低内存且断网可用。",
+    "summary": "用 ncnn 做实时离线转写和人声活动检测，可识别人声起止点并跳过静音片段。",
+    "highlights": [
+      "基于 ncnn 零重型依赖，适合低配 ARM 设备",
+      "支持流式语音识别与静音片段跳过",
+      "Kaldi 新一代团队维护"
+    ],
+    "tip": "从示例音频测试流式识别，再调节环境中的人声检测阈值。",
+    "editor_note": "",
+    "original_desc": "用 ncnn 做实时离线转写和人声活动检测，可识别人声起止点并跳过静音片段。",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 1810,
+    "created": "2022-09-14",
+    "pushed": "2026-11-12",
+    "language": "C++",
+    "license": "Apache-2.0",
+    "topics": [
+      "VAD",
+      "ASR",
+      "语音识别"
+    ],
+    "release": null
+  },
+  {
+    "id": "raullenchai/esp32-thinks",
+    "title": "ESP32 Thinks",
+    "cat": "voice",
+    "hw": [
+      "ESP32-S3",
+      "ESP32"
+    ],
+    "run_mode": "cloud",
+    "hw_req": "ESP32 + 麦克风/旋钮/扬声器",
+    "one_liner": "用唤醒词或旋钮发起语音对话的 ESP32 助手，STT、对话与 TTS 可自由混搭兼容服务。",
+    "summary": "通过唤醒词或旋钮发起对话，语音转写、聊天和合成可分别接入兼容的模型服务。",
+    "highlights": [
+      "语音转写、大模型与合成解耦可替换",
+      "支持唤醒词与实体旋钮两种交互入口",
+      "方便按成本组合多家 OpenAI 兼容接口"
+    ],
+    "tip": "先配置一种服务跑通语音回路，再逐一替换模型。",
+    "editor_note": "",
+    "original_desc": "A multi-model Muse: personal AI voice assistant on ESP32 - wake word or knob, any OpenAI-compatible brain (STT/chat/TTS mix-and-match), streaming replies, out of the box. Built on muse-gadget-sdk.",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 288,
+    "created": "2026-10-12",
+    "pushed": "2026-10-19",
+    "language": "Shell",
+    "license": "MIT",
+    "topics": [
+      "ai-assistant",
+      "deepseek",
+      "edge-ai",
+      "esp-sr",
+      "esp32",
+      "esp32-s3",
+      "llm",
+      "muse",
+      "muse-gadget-sdk",
+      "offline-first"
+    ],
+    "release": null
+  },
+  {
+    "id": "ananhq/anan-iphone-use",
+    "title": "Anan iPhone Use",
+    "cat": "vibe-hw",
+    "hw": [
+      "ESP32-S3",
+      "ESP32"
+    ],
+    "run_mode": "hybrid",
+    "hw_req": "ESP32 (如 M5Stack) USB HID",
+    "one_liner": "把 ESP32 变成 iPhone 物理 USB 输入设备，借 MCP 让 AI 助手操作真机。",
+    "summary": "把 ESP32 用作 iPhone 的 USB 输入设备，通过 MCP 将助手的操作指令传给手机。",
+    "highlights": [
+      "通过硬件 USB HID 绕开软件自动化限制",
+      "原生提供 MCP 接口供编程助手调用",
+      "附 M5Stack 接线与适配说明"
+    ],
+    "tip": "参考 M5Stack StopWatch 的接线和适配说明，仅在自己的测试设备上使用。",
+    "editor_note": "",
+    "original_desc": "把 ESP32 用作 iPhone 的 USB 输入设备，通过 MCP 将助手的操作指令传给手机。",
+    "vibe_coding": true,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 169,
+    "created": "2026-06-20",
+    "pushed": "2026-10-15",
+    "language": "C",
+    "license": "MIT",
+    "topics": [
+      "M5Stack",
+      "固件"
+    ],
+    "release": null
+  },
+  {
+    "id": "infracv/rf-detr-cpp",
+    "title": "RF-DETR C++",
+    "cat": "vision",
+    "hw": [
+      "Jetson",
+      "NPU/桌面"
+    ],
+    "run_mode": "offline",
+    "hw_req": "Jetson / NVIDIA GPU + TensorRT",
+    "one_liner": "用 TensorRT 与纯 C++ 在 Jetson 上跑 RF-DETR，实现实时检测与分割。",
+    "summary": "借助 TensorRT 在 Jetson 等 NVIDIA 设备上运行 RF-DETR，完成目标检测和实例分割。",
+    "highlights": [
+      "纯 C++ TensorRT 部署，免 Python 运行时开销",
+      "同时支持目标检测与实例分割任务",
+      "支持 FP16 与 INT8 精度对比"
+    ],
+    "tip": "先验证浮点模型，再比较 FP16 与 INT8 的精度差异。",
+    "editor_note": "",
+    "original_desc": "借助 TensorRT 在 Jetson 等 NVIDIA 设备上运行 RF-DETR，完成目标检测和实例分割。",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 218,
+    "created": "2026-04-12",
+    "pushed": "2026-08-14",
+    "language": "C++",
+    "license": "Apache-2.0",
+    "topics": [
+      "摄像头",
+      "视觉"
+    ],
+    "release": null
+  },
+  {
+    "id": "Ingeimaks/ESP32-AI-Voice-Assistant",
+    "title": "ESP32 Gemini Assistant",
+    "cat": "voice",
+    "hw": [
+      "ESP32-S3",
+      "ESP32"
+    ],
+    "run_mode": "cloud",
+    "hw_req": "ESP32 + I2S 麦克风与功放",
+    "one_liner": "串联语音转文字、Gemini 对话与语音合成的联网 ESP32 语音助手完整固件。",
+    "summary": "把语音转文字、Gemini 对话与语音合成接在一起，构建可说话的联网 ESP32 助手。",
+    "highlights": [
+      "端云语音对话回路清晰，上手门槛低",
+      "直接对接 Gemini 多模态对话接口",
+      "适合作为 ESP32 联网语音原型参考"
+    ],
+    "tip": "先确认网络和云端服务可用，密钥不要写进公开仓库。",
+    "editor_note": "",
+    "original_desc": "把语音转文字、Gemini 对话与语音合成接在一起，构建可说话的联网 ESP32 助手。",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 50,
+    "created": "2025-11-28",
+    "pushed": "2026-07-24",
+    "language": "C++",
+    "license": "MIT",
+    "topics": [
+      "TTS",
+      "语音助手"
+    ],
+    "release": null
+  },
+  {
+    "id": "jon-lange/clank-bot",
+    "title": "Clank Bot 桌面 AI 机器人",
+    "cat": "hardware-bot",
+    "hw": [
+      "树莓派",
+      "PCB/机器人"
+    ],
+    "run_mode": "hybrid",
+    "hw_req": "树莓派 + 3D 打印件 + Rust",
+    "one_liner": "用 Rust 和 3D 打印零件搭一台能看会说的桌面 AI 机器人，BOM 与接线图一站齐全。",
+    "summary": "用 Rust 和 3D 打印零件搭一台能看、能说话的桌面机器人。仓库把零件清单、接线图和控制程序放在了一起。",
+    "highlights": [
+      "包含零件清单、3D 打印件、接线图与 Rust 控制程序",
+      "软硬一体开源，适合创客完整复刻",
+      "互动人格鲜明，可玩性高"
+    ],
+    "tip": "先核对舵机、摄像头与供电清单的采购规格，再打印外壳结构件。",
+    "editor_note": "",
+    "original_desc": "Build your own AI desk robot: parts list, 3D prints, wiring and Rust software. He talks, sees, holds grudges, and puts your Grok Bots to work.",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "freshrss_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 13,
+    "created": "2026-12-28",
+    "pushed": "2026-12-29",
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "topics": [
+      "3d-printing",
+      "ai-assistant",
+      "desk-robot",
+      "diy",
+      "grok",
+      "raspberry-pi",
+      "robot",
+      "rust"
+    ],
+    "release": null
+  },
+  {
+    "id": "badirj/lithium",
+    "title": "Lithium MoE 推理引擎",
+    "cat": "runtime",
+    "hw": [
+      "Android",
+      "NPU/桌面"
+    ],
+    "run_mode": "offline",
+    "hw_req": "严格内存预算调度 · 纯 Rust",
+    "one_liner": "按内存预算调度端侧推理的 Rust 引擎，支持可视化执行计划与 MoE 专家流式加载。",
+    "summary": "在内存预算内安排端侧推理，展示模型的执行计划，并按需加载混合专家模型的权重。",
+    "highlights": [
+      "先声明硬性内存预算，告别盲测 OOM",
+      "透明输出模型执行计划",
+      "按需流式加载混合专家权重以突破 RAM 上限"
+    ],
+    "tip": "流式加载受限于闪存随机读带宽，建议先测目标设备的存储吞吐表现。",
+    "editor_note": "",
+    "original_desc": "Open-source on-device AI inference engine: memory budgets, explained plans, lossless MoE expert streaming",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "freshrss_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 7,
+    "created": "2026-12-27",
+    "pushed": "2026-12-28",
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "topics": [
+      "android",
+      "gguf",
+      "inference",
+      "llama-cpp",
+      "llm",
+      "mixture-of-experts",
+      "on-device-ai",
+      "rust"
+    ],
+    "release": null
+  },
+  {
+    "id": "Oloid666/ai-passport-muse-voice",
+    "title": "AI Passport Muse Voice",
+    "cat": "voice",
+    "hw": [
+      "ESP32-C3"
+    ],
+    "run_mode": "cloud",
+    "hw_req": "无 PSRAM 的 ESP32-C3",
+    "one_liner": "让没有外接 PSRAM 的低成本 ESP32-C3 也能流畅播放 Muse 语音回复。",
+    "summary": "让没有外接 PSRAM 的 ESP32-C3 播放 Muse 的语音回复，附带 FoloToy AI Passport 的非官方实现。",
+    "highlights": [
+      "突破无 PSRAM 内存限制实现流式语音播放",
+      "附带 FoloToy AI Passport 非官方固件实现",
+      "适合超低成本硬件改造参考"
+    ],
+    "tip": "核对目标板卡 Flash 分区与音频功放引脚，注意网络断线重连策略。",
+    "editor_note": "",
+    "original_desc": "Muse talks out loud on an ESP32-C3 with no PSRAM (FoloToy AI Passport). Learn it yourself, or let your AI learn it. Unofficial.",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 3,
+    "created": "2026-12-27",
+    "pushed": "2026-12-29",
+    "language": "C",
+    "license": "Apache-2.0",
+    "topics": [
+      "ai-passport",
+      "esp-idf",
+      "esp32",
+      "esp32-c3",
+      "folotoy",
+      "muse",
+      "muse-gadget",
+      "no-psram",
+      "text-to-speech",
+      "voice-assistant"
+    ],
+    "release": null
+  },
+  {
+    "id": "CycloneAddons/mlkit-textrecognition",
+    "title": "MLKit Text Recognition Node",
+    "cat": "vision",
+    "hw": [
+      "NPU/桌面",
+      "Android"
+    ],
+    "run_mode": "offline",
+    "hw_req": "Node.js + C++ 原生扩展",
+    "one_liner": "在 Node.js 里用 C++ 离线跑安卓 MLKit 文字识别模型，免接云端 OCR。",
+    "summary": "在 Node.js 应用里用 C++ 运行文字识别模型，接入原本面向 Android 的 TFLite 与 FlatBuffer 模型。",
+    "highlights": [
+      "复用原本面向 Android 的 TFLite 与 FlatBuffer OCR 模型",
+      "本地离线执行，无云端按次计费与隐私外泄",
+      "C++ 原生绑定适合边缘网关与桌面端"
+    ],
+    "tip": "编译原生插件前确认本机 C++ 构建链与 Node-API 版本匹配。",
+    "editor_note": "",
+    "original_desc": "Reverse-engineered Google ML Kit Text Recognition for Node.js — runs Android's Taser/GOCR TFLite & FlatBuffer models natively in C++20 (AVX2/FMA).",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 2,
+    "created": "2026-12-27",
+    "pushed": "2026-12-27",
+    "language": "C++",
+    "license": "未注明",
+    "topics": [],
+    "release": null
+  },
+  {
+    "id": "deepopen-com/daacoo",
+    "title": "Daacoo ESP32 实时语音",
+    "cat": "voice",
+    "hw": [
+      "ESP32-S3",
+      "ESP32"
+    ],
+    "run_mode": "cloud",
+    "hw_req": "Arduino ESP32 · 麦/扬声器",
+    "one_liner": "给 ESP32 玩具和陪伴设备接入 100+ 云端模型的实时语音框架，边缘函数热切换。",
+    "summary": "给 ESP32 玩具和陪伴设备接入实时语音对话，通过 WebSocket 与边缘函数切换云端模型。",
+    "highlights": [
+      "Arduino 生态友好，快速跑通加密 WebSocket 双向语音",
+      "边缘函数网关解耦百余种对话模型",
+      "适合陪伴玩具与桌面摆件快速验证"
+    ],
+    "tip": "核心对话依赖云端 WebSocket 服务，需提前评估网络延迟与接口计费。",
+    "editor_note": "",
+    "original_desc": "Realtime Voice AI with 100+ Models on Arduino ESP32 with Secure Websockets and Edge Functions for AI Toys, Companions, and Devices",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 210,
+    "created": "2026-12-27",
+    "pushed": "2026-12-27",
+    "language": "TypeScript",
+    "license": "未注明",
+    "topics": [],
+    "release": null
+  },
+  {
+    "id": "drjazz2099/ptt-rotary-assistant",
+    "title": "老式拨盘电话语音助手",
+    "cat": "voice",
+    "hw": [
+      "ESP32",
+      "树莓派"
+    ],
+    "run_mode": "offline",
+    "hw_req": "旧拨盘电话 + ESP32 + Rust",
+    "one_liner": "把老式拨盘电话改造成本地优先的 Rust 语音备忘助手，拿起听筒即可设提醒。",
+    "summary": "把老式拨盘电话改造成语音备忘和提醒助手。Rust 处理本地逻辑，Arduino 或 ESP32 负责连接电话硬件。",
+    "highlights": [
+      "Rust 处理本地语音逻辑，ESP32/Arduino 读拨盘脉冲",
+      "本地优先架构保护家庭隐私",
+      "创意十足的复古硬件二次改造方案"
+    ],
+    "tip": "改装老式电话务必先用万用表确认摘机开关与拨号脉冲的电平信号。",
+    "editor_note": "",
+    "original_desc": "Turn a vintage Swiss PTT wall rotary telephone into a local-first IoT voice reminder, memo, and alert assistant in Rust (with Arduino/ESP32 bridge firmware and interactive web simulator).",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "freshrss_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 2,
+    "created": "2026-12-26",
+    "pushed": "2026-12-26",
+    "language": "Rust",
+    "license": "MIT",
+    "topics": [
+      "arduino",
+      "hardware",
+      "iot",
+      "raspberry-pi",
+      "rotary-phone",
+      "rust",
+      "voice-assistant"
+    ],
+    "release": null
+  },
+  {
+    "id": "varien199x/hako",
+    "title": "hako 端侧推理引擎",
+    "cat": "runtime",
+    "hw": [
+      "Android",
+      "NPU/桌面"
+    ],
+    "run_mode": "offline",
+    "hw_req": "仅 3.17 MB 纯 Rust · 零 llama.cpp",
+    "one_liner": "仅 3.17 MB 的纯 Rust 端侧大模型引擎，脱离 llama.cpp，自带安卓端。",
+    "summary": "用 Rust 实现端侧大模型推理引擎，提供终端界面和 Android 应用，不依赖 llama.cpp。",
+    "highlights": [
+      "纯 Rust 实现、彻底脱离 C++ 与 llama.cpp 绑定",
+      "极小体积极易交叉编译，附带 TUI 与 Android 应用",
+      "架构干净适合源码研读与二次定制"
+    ],
+    "tip": "选型前先核对目标模型架构与量化格式在当前版本的算子支持范围。",
+    "editor_note": "",
+    "original_desc": "3.17 MB pure-Rust, zero-llama.cpp on-device LLM inference engine, TUI & Android app",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 11,
+    "created": "2026-12-25",
+    "pushed": "2026-12-28",
+    "language": "Rust",
+    "license": "MIT",
+    "topics": [],
+    "release": null
+  },
+  {
+    "id": "afjk/atoms3r-offline-voice",
+    "title": "AtomS3R 离线语音实验",
+    "cat": "voice",
+    "hw": [
+      "ESP32-S3"
+    ],
+    "run_mode": "offline",
+    "hw_req": "M5Stack AtomS3R · 8 MiB Flash",
+    "one_liner": "在 8 MiB 闪存的 AtomS3R 上探索纯离线日语语音对话，压榨微型硬件极限。",
+    "summary": "面向 AtomS3R 的离线日语对话实验，探索如何在 8 MiB 闪存的 ESP32-S3 上完成语音交互。",
+    "highlights": [
+      "针对 M5Stack AtomS3R 超小机身定制",
+      "在 8 MiB Flash 约束内完成纯离线语音链路实验",
+      "为其他语种离线小模型移植提供工程范本"
+    ],
+    "tip": "默认面向日语语料与 AtomS3R 硬件，迁移中文需替换声学与词表模型。",
+    "editor_note": "",
+    "original_desc": "完全オフラインの日本語音声会話AI for AtomS3R (ESP32-S3, 8 MiB flash)",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 14,
+    "created": "2026-12-25",
+    "pushed": "2026-12-28",
+    "language": "C++",
+    "license": "MIT",
+    "topics": [],
+    "release": null
+  },
+  {
+    "id": "Atul-8/muse-car-for-seeedstudio-xiao-robot-kit",
+    "title": "XIAO 视觉小车 Muse 控制套件",
+    "cat": "hardware-bot",
+    "hw": [
+      "ESP32-S3"
+    ],
+    "run_mode": "hybrid",
+    "hw_req": "Seeed XIAO ESP32-S3 小车套件",
+    "one_liner": "把 XIAO 机器人小车的传感器与动作封装成 AI 可调用指令，支持多步动作序列编排。",
+    "summary": "将 XIAO 小车的传感器和动作封装成 Muse 可调用的指令，支持把多个动作编排成控制序列。",
+    "highlights": [
+      "适配 Seeed Studio XIAO 开源小车套件",
+      "将硬件传感与运动能力抽象为结构化工具指令",
+      "支持组合多步动作序列"
+    ],
+    "tip": "首次通电建议架空驱动轮验证动作序列与边界停止逻辑。",
+    "editor_note": "",
+    "original_desc": "A robot body fully handed over to Muse: a Seeed Studio XIAO ESP32-S3 car as a Muse gadget - atomic commands, multi-channel sequences, sensors, hardware-timed control; plus direct-to-proxy-port debugging where Muse needs a proxy.",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 2,
+    "created": "2026-12-25",
+    "pushed": "2026-12-25",
+    "language": "C",
+    "license": "MIT",
+    "topics": [
+      "esp-idf",
+      "esp32-s3",
+      "muse",
+      "muse-gadget",
+      "robot",
+      "seeed",
+      "xiao"
+    ],
+    "release": null
+  },
+  {
+    "id": "Lelinhala/xiaotai-Beanbot-firmware",
+    "title": "Beanbot 视觉聊天机器车固件",
+    "cat": "hardware-bot",
+    "hw": [
+      "ESP32-S3"
+    ],
+    "run_mode": "hybrid",
+    "hw_req": "带摄像头的 ESP32-S3 移动底盘",
+    "one_liner": "用带摄像头的 ESP32-S3 打造移动机器人固件，融合 AI 聊天、实时视频与遥控行驶。",
+    "summary": "用带摄像头的 ESP32-S3 做移动机器人，将 AI 聊天、通话、实时视频与按住行驶结合起来。",
+    "highlights": [
+      "单颗 ESP32-S3 兼顾实时图传、语音聊天与底盘运动",
+      "按住行驶交互直观，适合桌面探索小车",
+      "完整固件工程开源"
+    ],
+    "tip": "摄像头图传与电机同时工作电流峰值较高，注意电源隔离防复位。",
+    "editor_note": "",
+    "original_desc": "An experimental ESP32-S3-CAM robot firmware built on XiaoTai. It keeps AI chat, device/WeChat calls and real-time camera streaming, and adds hold-to-drive controls for a PCA9685 dual-motor chassis, K4/K5/K6 servo controls, MCP robot tools, and forward-only VL6180X cliff protection.",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 3,
+    "created": "2026-12-25",
+    "pushed": "2026-12-28",
+    "language": "C",
+    "license": "MIT",
+    "topics": [],
+    "release": null
+  },
+  {
+    "id": "AYproject/XIAO-Robot-Lab",
+    "title": "XIAO Robot Lab 废旧手机桌宠",
+    "cat": "hardware-bot",
+    "hw": [
+      "Android",
+      "ESP32-S3",
+      "ESP32"
+    ],
+    "run_mode": "hybrid",
+    "hw_req": "闲置安卓手机 + ESP32 底盘",
+    "one_liner": "把闲置安卓手机变成能看会说的桌宠，接上 ESP32 底盘即可自主行走并用大模型规划动作。",
+    "summary": "把闲置安卓手机变成能看会说的桌宠，接入 ESP32 后可以运动，还能选择用大模型规划动作。",
+    "highlights": [
+      "榨干闲置旧手机算力与屏幕充当机器人大脑和脸部",
+      "ESP32 专注底层轮式运动控制",
+      "可选接入大模型自主规划交互动作"
+    ],
+    "tip": "先在桌面固定手机支架重心，测试串口/蓝牙通信延迟后再放地行驶。",
+    "editor_note": "",
+    "original_desc": "Lightweight embodied AI for a spare Android phone. Meet Spark, a desk pet that can see and talk. Add an ESP32 robot body for motion and an optional LLM for planning.",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 135,
+    "created": "2026-12-25",
+    "pushed": "2026-12-29",
+    "language": "Kotlin",
+    "license": "未注明",
+    "topics": [
+      "android",
+      "ble",
+      "desktop-robot",
+      "embodied-ai",
+      "esp32",
+      "esp32-s3",
+      "jetpack-compose",
+      "kotlin",
+      "llm",
+      "robotics"
+    ],
+    "release": null
+  },
+  {
+    "id": "jayhaohaha/spacelink-kit",
+    "title": "SpaceLink Kit 硬件开发脚手架",
+    "cat": "vibe-hw",
+    "hw": [
+      "ESP32-C3"
+    ],
+    "run_mode": "host_tool",
+    "hw_req": "FoloToy AI Passport / ESP32-C3",
+    "one_liner": "为 ESP32-C3 提供板级支持、双分区 OTA 与统一 CLI，适配 AI 编程协作。",
+    "summary": "为 FoloToy AI Passport 提供板级支持、双分区 OTA 和统一命令行，方便编程助手参与开发。",
+    "highlights": [
+      "统一 CLI 封装编译、烧录与双分区安全 OTA",
+      "降低 AI 编程助手参与嵌入式固件迭代的出错率",
+      "开箱适配 FoloToy AI Passport 板型"
+    ],
+    "tip": "首次使用双分区 OTA 前务必备份出厂分区表与引导固件。",
+    "editor_note": "",
+    "original_desc": "Zero-to-one, AI-agent-ready toolkit for FoloToy AI Passport / Spacelink (ESP32-C3): bundled MIT BSP, safe dual-slot OTA flashing, unified CLI, cross-platform voice daemon (Antigravity/Codex/Claude), and multi-user isolated Bring-Your-Own-VPS router.",
+    "vibe_coding": true,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 2,
+    "created": "2026-12-25",
+    "pushed": "2026-12-25",
+    "language": "Python",
+    "license": "MIT",
+    "topics": [
+      "ai-agent",
+      "antigravity",
+      "claude-code",
+      "codex",
+      "esp32-c3",
+      "ota",
+      "spacelink",
+      "voice-assistant"
+    ],
+    "release": null
+  },
+  {
+    "id": "rossmarkflo/voice-cube",
+    "title": "Voice Cube 房间语音节点",
+    "cat": "framework",
+    "hw": [
+      "ESP32-S3",
+      "ESP32"
+    ],
+    "run_mode": "hybrid",
+    "hw_req": "3D 打印 + KiCad + ESPHome",
+    "one_liner": "把本地语音、灯环、传感器与红外装进 3D 打印方盒，接入 Home Assistant。",
+    "summary": "把本地语音、灯环、传感器和红外控制装进 3D 打印的方盒，为 Home Assistant 制作房间节点。",
+    "highlights": [
+      "KiCad 电路板 + OpenSCAD 外壳 + ESPHome 配置全开源",
+      "深度融合 Home Assistant 本地语音流水线",
+      "自带红外与 433MHz 接管传统家电"
+    ],
+    "tip": "可先用现成 ESP32-S3 开发板跑通 ESPHome 配置，再决定是否定制打样 PCB。",
+    "editor_note": "",
+    "original_desc": "Home Assistant room node in a 3D-printed cube: local voice, LED ring, sensors, IR + 433 MHz. ESPHome, open hardware.",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 3,
+    "created": "2026-12-24",
+    "pushed": "2026-12-24",
+    "language": "OpenSCAD",
+    "license": "未注明",
+    "topics": [
+      "3d-printing",
+      "esp32",
+      "esp32-s3",
+      "esphome",
+      "home-assistant",
+      "kicad",
+      "open-hardware",
+      "voice-assistant"
+    ],
+    "release": null
+  },
+  {
+    "id": "extremecodetv/rainy75-predict",
+    "title": "GPT-T9 (Rainy 75 键盘大模型)",
+    "cat": "edge-llm",
+    "hw": [
+      "STM32",
+      "MCU"
+    ],
+    "run_mode": "offline",
+    "hw_req": "ZMK 键盘固件 · 仅占 36 KB",
+    "one_liner": "把 36 KB Transformer 塞进无线键盘固件，敲字时离线点亮下三个预测键。",
+    "summary": "把 36 KB 的英俄双语 Transformer 放进 Rainy 75 Pro 键盘，在键盘固件里做文本预测。",
+    "highlights": [
+      "完整 Transformer 权重与推理代码压至 36 KB",
+      "结合键帽 RGB 背光将端侧推理可视化",
+      "开源从 PyTorch 训练到 ZMK 固件部署全链路"
+    ],
+    "tip": "针对 Rainy 75 Pro + ZMK 验证，移植其他键盘需核对 Flash 余量与 RGB 矩阵。",
+    "editor_note": "",
+    "original_desc": "GPT-T9 is a 36 KB bilingual transformer that runs entirely on the Rainy 75 Pro with ZMK. For this experiment, we trained it from scratch on English and Russian word lists. It lights up the three most likely next keys and supports word completion. No cloud, no API, just a keyboard.",
+    "vibe_coding": false,
+    "featured": true,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 25,
+    "created": "2026-12-24",
+    "pushed": "2026-12-25",
+    "language": "C",
+    "license": "未注明",
+    "topics": [
+      "autocomplete",
+      "edge-ai",
+      "embedded-ai",
+      "gpt-t9",
+      "keyboard-firmware",
+      "mechanical-keyboard",
+      "microcontroller",
+      "neural-network",
+      "predictive-text",
+      "pytorch"
+    ],
+    "release": null
+  },
+  {
+    "id": "ManusoftAI/kiste",
+    "title": "Kiste ESP32-S3 按键对讲机",
+    "cat": "voice",
+    "hw": [
+      "ESP32-S3"
+    ],
+    "run_mode": "hybrid",
+    "hw_req": "ESP32-S3 + 局域网主机服务",
+    "one_liner": "给个人 AI 助手做一台实体按键对讲机：ESP32-S3 负责收音播放，局域网电脑跑推理服务。",
+    "summary": "给自己的 AI 助手做一台按键对讲机。ESP32-S3 负责收音和播放，配套服务运行在电脑上。",
+    "highlights": [
+      "按住说话（PTT）实体交互，杜绝唤醒词误触发",
+      "轻硬件端 + 局域网本地服务端解耦架构",
+      "适合作为私人局域网 AI 助手的随身终端"
+    ],
+    "tip": "部署前确认局域网主机服务端口可达，并核对麦克风与喇叭引脚。",
+    "editor_note": "",
+    "original_desc": "A voice box for your own AI agent: press, ask, listen. ESP32-S3 firmware and a server that runs on your computer.",
+    "vibe_coding": false,
+    "featured": false,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 2,
+    "created": "2026-12-23",
+    "pushed": "2026-12-28",
+    "language": "C",
+    "license": "AGPL-3.0",
+    "topics": [
+      "ai-agents",
+      "claude-code",
+      "esp32-s3",
+      "lvgl",
+      "self-hosted",
+      "speech-to-text",
+      "text-to-speech",
+      "voice-assistant"
+    ],
+    "release": null
+  },
+  {
+    "id": "abdumutalipabay0/itwalks",
+    "title": "itwalks 3D 打印机器狗",
+    "cat": "hardware-bot",
+    "hw": [
+      "ESP32",
+      "STM32",
+      "MCU",
+      "PCB/机器人"
+    ],
+    "run_mode": "host_tool",
+    "hw_req": "3D 打印 + 舵机 + MuJoCo 仿真",
+    "one_liner": "开源 3D 打印四足机器狗，自带 Claude Code 技能在仿真里自动改结构、调步态。",
+    "summary": "用 3D 打印件搭建机器狗，还提供 Claude Code 技能，用来调整设计并测试行走表现。",
+    "highlights": [
+      "开源 3D 打印结构、控制固件与 MuJoCo 仿真",
+      "内置 Claude Code Skill，让 AI 闭环修改设计与验证行走",
+      "低成本切入具身智能与硬件 Vibe Coding"
+    ],
+    "tip": "先在电脑端跑通 MuJoCo 仿真与步态测试，确认舵机力矩后再打印实体件。",
+    "editor_note": "",
+    "original_desc": "A free robot dog that you 3D-print and build yourself, and a Claude Code skill that changes it for you and tests that it walks",
+    "vibe_coding": true,
+    "featured": true,
+    "curation_badge": "editor_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 9,
+    "created": "2026-12-23",
+    "pushed": "2026-12-28",
+    "language": "HTML",
+    "license": "MIT",
+    "topics": [
+      "3d-printing",
+      "agent-skills",
+      "arduino",
+      "claude-code",
+      "claude-code-plugin",
+      "claude-code-skill",
+      "claude-skills",
+      "esp32",
+      "hexapod",
+      "legged-robots"
+    ],
+    "release": null
+  },
+  {
+    "id": "h5box/Nihilo",
+    "title": "Nihilo 硬件编译器",
+    "cat": "vibe-hw",
+    "hw": [
+      "ESP32",
+      "STM32",
+      "MCU",
+      "PCB/机器人"
+    ],
+    "run_mode": "host_tool",
+    "hw_req": "Rust 工具链 · 编译出 Gerber / BOM",
+    "one_liner": "面向 AI Agent 的文本硬件编译器：同时描述电路、固件、PCB 和外壳并编译出制造文件。",
+    "summary": "用文字描述电路、固件、电路板和外壳，生成联合仿真与制造所需的文件，方便检查软硬件配合。",
+    "highlights": [
+      "原理图、PCB、3D 外壳与固件统一纯文本源，契合 LLM Diff",
+      "支持软硬件联合仿真验证配合行为",
+      "直接输出标准 Gerber / BOM / STEP 制造文件"
+    ],
+    "tip": "早期前沿项目，发板厂打样前务必在 KiCad 中复核网表与电气规则。",
+    "editor_note": "",
+    "original_desc": "Hardware compiler for AI agents: describe circuits, firmware, PCBs, and 3D enclosures in text — compile to co-simulation and factory-ready files (Gerbers, BOM, STEP, firmware).",
+    "vibe_coding": true,
+    "featured": true,
+    "curation_badge": "freshrss_pick",
+    "source": "manual",
+    "quality_score": 8,
+    "stars": 3,
+    "created": "2026-12-23",
+    "pushed": "2026-12-29",
+    "language": "Rust",
+    "license": "Apache-2.0",
+    "topics": [
+      "ai-agents",
+      "cad",
+      "compiler",
+      "eda",
+      "embedded",
+      "esp32",
+      "firmware",
+      "hardware",
+      "jlcpcb",
+      "mujoco"
+    ],
+    "release": null
+  }
+]
