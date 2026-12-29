@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge Radar · 端侧开发雷达</title>
+<style>
+*{box-sizing:border-box}body{background:#f7f8f4;color:#142e2e;font:16px/1.6 system-ui;margin:0 auto;max-width:1050px;padding:0 5%}header,nav,article,footer{display:flex;align-items:center;gap:12px}header,footer{justify-content:space-between;font:13px monospace;padding:25px 0}header{border-bottom:1px solid}a{color:inherit;text-decoration:none}a:hover{color:#087365;text-decoration:underline}b{letter-spacing:2px}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-2px;margin:34px 0 4px}p{margin:0 0 26px;color:#496762}nav{flex-wrap:wrap;gap:7px}button,input{border:1px solid #cad6ce;background:none;border-radius:6px;padding:9px 13px;color:inherit;font:14px system-ui;cursor:pointer}input{margin-left:auto;width:165px;background:white;cursor:text}button[aria-pressed=true]{color:white;background:#09584e}article{border-bottom:1px solid #d7dfd9;padding:17px 0;align-items:baseline}article a{font-weight:600;flex:1;overflow-wrap:anywhere}small,time,aside{font:13px/1.6 monospace;color:#55726b}small{width:124px;color:#087365}aside{margin-top:23px;padding-bottom:9px;border-bottom:2px solid #123}span{display:block;font:14px/1.5 system-ui;color:#536661;margin-top:4px}svg{vertical-align:middle;margin-right:8px}
+@media(max-width:760px){input{width:100%}article{flex-wrap:wrap;gap:5px}article a{flex-basis:100%;order:3}time{margin-left:auto}button{padding:8px}header{font-size:12px}}
+</style>
+<header><b><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="#087365" stroke-width="2"><circle cx="16" cy="16" r="14"/><circle cx="16" cy="16" r="8"/><path d="M16 16L28 4"/><circle cx="12" cy="19" r="2" fill="#087365"/></svg>EDGE RADAR</b><a href="edge.opml" download>下载订阅源 ↓</a></header>
+<h1>端侧开发雷达</h1><p>从芯片到代码，追踪嵌入式 AI、开发工具和活跃的开源项目。</p>
+<nav></nav><aside aria-live="polite">正在读取精选列表…</aside><main></main><footer>EDGE RADAR <a href="https://github.com/h1vsyi/edge-radar">GitHub ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s), el=(tag,str)=>{let n=document.createElement(tag);n.textContent=str;return n}
+fetch('news.json').then(r=>r.json()).then(({time,items})=>{
+let current=0,q=el('input','');q.type='search';q.placeholder='搜索标题或来源';q.oninput=draw
+;['全部','嵌入式 AI','固件开发','AI 编程工具','开源周刊','GitHub 高星'].forEach((s,i)=>{let b=el('button',s);b.onclick=()=>{current=i;draw()};$('nav').append(b)})
+$('nav').append(q)
+function draw(){
+document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===current))
+const list=items.filter(x=>(!current||x.c===current-1)&&[x.s,x.t,x.desc].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
+$('aside').textContent=(current===5?'★ ≥ 1,000 · 按推送日期排序 · ':'')+list.length+' 条 · 北京时间 '+time+' 更新'
+$('main').replaceChildren()
+for(const x of list){let row=el('article',''),a=el('a',x.t);a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';if(x.desc)a.append(el('span',x.desc));row.append(el('small',x.stars?'★ '+x.stars.toLocaleString():x.s),a,el('time',x.d));$('main').append(row)}
+if(!list.length)$('main').textContent='没有匹配的条目，试试其他关键词。'
+}draw()
+}).catch(()=>$('aside').textContent='暂时无法加载，请刷新重试。')
+</script></html>

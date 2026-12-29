@@ -1,0 +1,15 @@
+Hackaday https://hackaday.com/tag/machine-learning/feed/
+CNX https://www.cnx-software.com/feed/
+Embedded https://www.embedded.com/feed/
+Espressif https://developer.espressif.com/blog/index.xml
+ESP-IDF https://github.com/espressif/esp-idf/releases.atom
+ESP-DL https://github.com/espressif/esp-dl/releases.atom
+Simon https://simonwillison.net/atom/everything/
+Claude-Code https://github.com/anthropics/claude-code/releases.atom
+Codex https://github.com/openai/codex/releases.atom
+GitHub-AI https://github.blog/ai-and-ml/feed/
+GitHub-Weekly https://mshibanami.github.io/GitHubTrendingRSS/weekly/all.xml
+HelloGitHub https://hellogithub.com/rss
+Zephyr https://github.com/zephyrproject-rtos/zephyr/releases.atom
+Arduino https://blog.arduino.cc/feed/
+OpenCode https://github.com/anomalyco/opencode/releases.atom
