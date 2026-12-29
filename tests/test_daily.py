@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from pipeline import curator, daily, edition, editor
+from pipeline import curator, daily, edition, editor, pictures
 from pipeline.edition import ROOT, read
 
 
@@ -70,7 +70,10 @@ class Quality(unittest.TestCase):
         audit = dict(approved=[p["repo"] for p in pool], title=draft["title"], lead=draft["lead"])
         draft["items"].insert(0, {"repo": "unknown/invalid"})
         with patch.object(editor, "chat", side_effect=[draft, audit]):
-            self.assertEqual(editor.edit(date, pool, {}), self.draft)
+            expected = copy.deepcopy(self.draft)
+            for p in expected["items"]:
+                p.pop("image", None)  # Only curator-provided URLs can reach the site.
+            self.assertEqual(editor.edit(date, pool, {}), expected)
         with patch.object(editor, "chat", side_effect=[draft, {"approved": []}]):
             with self.assertRaises(ValueError):
                 editor.edit(date, pool, {})
@@ -80,6 +83,31 @@ class Quality(unittest.TestCase):
             with patch.object(editor, "chat", return_value=bad):
                 with self.assertRaises(ValueError):
                     editor.edit(date, pool, {})
+
+    def test_richer_articles(self):
+        item = self.draft["items"][0]
+        for change in ({"detail": "更多详情请看原文。"}, {"detail": item["review"]},
+                       {"image": {"width": 900, "height": 600, "url": "https://other.example/image.png"}}):
+            with self.assertRaises(ValueError):
+                edition.validate_item(dict(item, **change))
+
+    def test_readme_pictures(self):
+        source = """![Icon](icon.png) ![photo](./docs/实物.jpg)
+<img alt="test" src="assets/screen.webp">
+![bad](https://other.example/im.jpg)
+![bad](../escape.jpg)
+![duplicate](./docs/实物.jpg)"""
+        root = "https://raw.githubusercontent.com/test/project/main/"
+        self.assertEqual(pictures.sources(source, "test/project", "main"), [
+            root + "docs/%E5%AE%9E%E7%89%A9.jpg", root + "assets/screen.webp"])
+        for bad in ("../test.jpg", "%2e%2e/x.jpg", "track.svg", "x.png?key=123"):
+            self.assertFalse(pictures.valid_url(root + bad, "test/project"))
+        self.assertFalse(pictures.valid_url(root + "image.jpg", "other/project"))
+        self.assertEqual(pictures.dimensions(bytes.fromhex(
+            "89504e470d0a1a0a0000000d494844520000032000000258")), (800, 600))
+        self.assertFalse(pictures.suitable(32, 32))
+        with patch.object(pictures, "build_opener", side_effect=TimeoutError):
+            self.assertIsNone(pictures.choose([root + "test.jpg"], "test/project"))
 
     def test_no_network_if_published(self):
         with patch.object(curator, "discover", side_effect=AssertionError), patch.dict(os.environ, LLM_API_KEY="test"):

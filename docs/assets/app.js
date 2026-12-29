@@ -30,6 +30,23 @@ function pager(dates, i) {
     : `<span class="key" aria-disabled="true">${text}</span>`;
   return `<div class="pager">${link(dates[i+1], icon('left')+'上一期')}${link(dates[i-1], '下一期'+icon('right'))}</div>`;
 }
+// A missing external illustration must never hide or block the article.
+main.addEventListener('error', event => {
+  if (event.target.matches?.('.illustration img')) event.target.closest('figure').remove();
+}, true);
+
+function illustration(p) {
+  if (!p.image) return '';
+  const {url, width, height, alt} = p.image;
+  if (!url.startsWith('https://raw.githubusercontent.com/' + p.repo + '/')) return '';
+  return `<figure class="illustration ${width < height ? 'portrait' : ''}">
+    <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="查看${esc(p.title)}的原图">
+      <img src="${esc(url)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"
+           width="${Number(width)}" height="${Number(height)}" alt="${esc(alt || p.title + ' 的项目配图')}">
+    </a>
+    <figcaption>${esc(alt || p.repo)} · <a href="https://github.com/${esc(p.repo)}#readme" target="_blank" rel="noopener noreferrer">原图出处</a></figcaption>
+  </figure>`;
+}
 function card(p, i) {
   const link = `href="https://github.com/${esc(p.repo)}" target="_blank" rel="noopener noreferrer"`;
   return `<article class="paper pick" tabindex="-1" id="pick-${i+1}">
@@ -38,7 +55,12 @@ function card(p, i) {
     </div>
     <h2><a ${link}>${esc(p.title)}</a></h2>
     <div class="slug">${esc(p.repo)}</div>
-    <p class="hook">${esc(p.hook)}</p><p>${esc(p.review)}</p>
+    <p class="hook">${esc(p.hook)}</p>
+    <div class="story">
+      ${illustration(p)}
+      <p>${esc(p.review)}</p>
+      ${p.detail ? `<p>${esc(p.detail)}</p>` : ''}
+    </div>
     <dl><dt>${icon('chip')}适用硬件</dt><dd>${esc(p.hardware)}</dd>
     <dt>${icon('play')}上手建议</dt><dd>${esc(p.start)}</dd></dl>
     <div class="actions">

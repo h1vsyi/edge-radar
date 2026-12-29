@@ -4,6 +4,7 @@ import os
 import re
 
 from .curator import request
+from .pictures import choose
 from .edition import CATEGORIES, require, validate, validate_item
 
 GUIDE = """你是写给中国嵌入式开发者的早报编辑。只输出 JSON 对象，禁用 Markdown。
@@ -14,7 +15,8 @@ GUIDE = """你是写给中国嵌入式开发者的早报编辑。只输出 JSON 
 不用“该项目是”“面向…构建”“赋能”“一站式”“神器”“完美运行”“README 说明”等套话。
 格式 {"items":[{"repo":"原样 owner/name","category":"方向","chips":["一个平台或芯片名称"],
 "title":"带中文的短标题","hook":"一句具体场景，15–38 字",
-"review":"两句中文，60–90 字。先讲一个具体机制，再解释读者为什么值得试或有何限制。用中文句号。",
+"review":"80–115 字中文，2–3 句。从具体使用中的麻烦切入，讲清项目如何处理输入、产出什么。用中文句号。",
+"detail":"110–165 字中文，2–4 句。用 README 中一个不同的技术细节展开，讲一个具体取舍、限制或能揭示差别的对照实验。区分作者事实与建议，不编造测试结果。不要复述上一段，不重复硬件清单或上手步骤。用中文句号。",
 "hardware":"一句简短中文，仅写清文档明确支持的设备和条件，未说明写硬件未注明",
 "start":"一句话写一个安全的小实验和观察点，20–45 字",
 "points":["补充细节一，12–40 字","补充细节二，12–40 字"]}]}。
@@ -68,6 +70,7 @@ def chat(prompt, body):
 
 def checked_item(draft, candidate):
     item = dict(draft)
+    item.pop("image", None)
     source = candidate["readme"]
     # Use the retrieved text directly. Never trust a model-generated quotation.
     for tag in item["chips"]:
@@ -75,7 +78,7 @@ def checked_item(draft, candidate):
             require(re.search("browser|浏览器", source, re.I), "未提及浏览器")
         elif tag != "未注明":
             require(normalized(tag) in normalized(source), "标签与原文不符")
-    grounded(" ".join(item[k] for k in ("title", "hook", "review", "hardware", "start"))
+    grounded(" ".join(item[k] for k in ("title", "hook", "review", "detail", "hardware", "start"))
              + " " + " ".join(item["points"]), source)
     item["stars"] = candidate["stars"]
     validate_item(item)
@@ -84,7 +87,8 @@ def checked_item(draft, candidate):
 
 def edit(date, pool, used):
     candidates = {c["repo"]: c for c in pool if c["repo"].casefold() not in used}
-    drafts = chat(GUIDE, list(candidates.values()))["items"]
+    briefs = [{key: row[key] for key in ("repo", "stars", "readme")} for row in candidates.values()]
+    drafts = chat(GUIDE, briefs)["items"]
     checked = {}
     for draft in drafts[:6]:
         try:
@@ -103,4 +107,9 @@ def edit(date, pool, used):
     headline = issue["title"] + issue["lead"]
     grounded(headline, " ".join(candidates[n]["readme"] for n in approved))
     grounded(headline, " ".join(json.dumps(checked[n], ensure_ascii=False) for n in approved))
+    for item in issue["items"]:
+        name = item["repo"]
+        image = choose(candidates[name].get("pictures", []), name)
+        if image:
+            item["image"] = image
     return issue

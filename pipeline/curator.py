@@ -10,6 +10,7 @@ import urllib.request
 from pathlib import Path
 
 from .edition import REPO, read, ROOT
+from .pictures import DirectOnly, sources
 
 QUERIES = (
     ("esp32 voice", "offline speech recognition", "on-device tts"),
@@ -31,11 +32,6 @@ TASK = re.compile(r"\bai\b|robot|speech|voice|asr|tts|llm|tinyml|inference|neura
 CACHE = Path(os.environ.get("EDGE_CACHE", Path.home() / ".cache/edge-radar"))
 
 
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *args):
-        return None
-
-
 def request(url, token, payload=None, raw=False):
     headers = {"User-Agent": "Edge-Radar-Daily", "Accept": "application/json"}
     if raw:
@@ -47,7 +43,7 @@ def request(url, token, payload=None, raw=False):
         data = json.dumps(payload, ensure_ascii=False).encode()
         headers["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=data, headers=headers)
-    with urllib.request.build_opener(NoRedirect).open(req, timeout=75 if data else 10) as res:
+    with urllib.request.build_opener(DirectOnly).open(req, timeout=75 if data else 10) as res:
         if raw:
             return res.read(65536).decode("utf-8", "replace")
         return json.loads(res.read(2000000))
@@ -72,7 +68,7 @@ def score(row, day):
 def excerpt(body):
     text = re.sub(r"<!--.*?-->|<[^>]+>|!\[[^\]]*\]\([^)]*\)", " ", body, flags=re.S)
     text = re.sub(r"https?://[^\s)]+", "", text)
-    return " ".join(text.split())[:3500]
+    return " ".join(text.split())[:5000]
 
 
 def discover(date, published):
@@ -102,13 +98,15 @@ def discover(date, published):
         db.execute("DELETE FROM pool WHERE day < ?", ((day - dt.timedelta(days=21)).isoformat(),))
         for name, (weight, row) in candidates.items():
             try:
-                body = excerpt(request(f"https://api.github.com/repos/{name}/readme", token, raw=True))
+                markdown = request(f"https://api.github.com/repos/{name}/readme", token, raw=True)
+                body = excerpt(markdown)
             except (OSError, ValueError):
                 errors += 1
                 continue
             if len(body) < 500 or JUNK.search(body[:180]) or not DEVICE.search(body) or not TASK.search(body):
                 continue
             candidate = dict(repo=row["full_name"], stars=row["stargazers_count"], readme=body)
+            candidate["pictures"] = sources(markdown, row["full_name"], row["default_branch"])
             db.execute("INSERT OR REPLACE INTO pool VALUES (?,?,?,?)",
                        (name, date, weight, json.dumps(candidate, ensure_ascii=False)))
         rows = db.execute("SELECT name, body FROM pool ORDER BY day DESC, score DESC, name")

@@ -4,6 +4,8 @@ import json
 import re
 from pathlib import Path
 
+from .pictures import suitable, valid_url
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "docs/data"
 LEDGER = ROOT / "data/published.json"
@@ -13,7 +15,7 @@ BANNED = re.compile(
     r"该项目是|本项目是|面向.{0,25}(?:构建|实现)|赋能|一站式|颠覆性|神器|完美运行|"
     r"综上所述|克隆仓库|运行即可|开箱即用|让我们一起|作为一个?AI|首先其次|"
     r"https?://|[<>{}]|[\x00-\x1f]", re.I)
-LIMITS = {"title": (4, 42), "hook": (9, 85), "review": (32, 200),
+LIMITS = {"title": (4, 42), "hook": (9, 85), "review": (40, 210), "detail": (65, 255),
           "hardware": (3, 120), "start": (12, 110)}
 ARCHIVE_FIELDS = ("repo", "category", "chips", "title", "hook", "hardware")
 
@@ -43,7 +45,7 @@ def prose(text, low, high):
 
 
 def validate_item(item):
-    require(set(item) == set(LIMITS) | {"repo", "stars", "chips", "category", "points"}, "项目字段错误")
+    require(set(item) - {"image"} == set(LIMITS) | {"repo", "stars", "chips", "category", "points"}, "项目字段错误")
     name = item["repo"].casefold()
     require(REPO.fullmatch(name) and name.split("/")[1] not in (".", ".."), "非法仓库名")
     require(type(item["stars"]) is int and item["stars"] >= 10, "星数过低")
@@ -53,7 +55,16 @@ def validate_item(item):
             all(re.fullmatch(r"[\w .+-]{1,24}", c) and c.strip() for c in chips), "芯片标签错误")
     for key, bounds in LIMITS.items():
         prose(item[key], *bounds)
-    require(len(re.findall("[。！？]", item["review"])) in (2, 3), "短评须有两到三句")
+    for field in ("review", "detail"):
+        require(2 <= len(re.findall("[。！？]", item[field])) <= 4, "正文每段须有两到四句")
+    require(item["review"] != item["detail"] and len(item["review"] + item["detail"]) >= 145, "正文太短或重复")
+    if "image" in item:
+        image = item["image"]
+        require(isinstance(image, dict) and set(image) - {"alt"} == {"url", "width", "height"}
+                and valid_url(image["url"], item["repo"])
+                and suitable(image["width"], image["height"]), "项目图地址或尺寸错误")
+        if "alt" in image:
+            prose(image["alt"], 4, 90)
     points = item["points"]
     require(isinstance(points, list) and 2 <= len(points) <= 3 and len(set(points)) == len(points), "看点重复或不足")
     for point in points:

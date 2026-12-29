@@ -16,6 +16,12 @@ python3 -m http.server 8097 --bind 127.0.0.1 --directory docs
 
 打开 [本地日报](http://127.0.0.1:8097/)。`python3 -m pipeline.daily discover` 可单独抽查真实候选，不调用模型、不写期刊。
 
+## 每条推荐包含什么
+
+每项正文分两段，共至少 145 个字符，分别讲工作原理和实际取舍。硬件要求、上手建议和补充看点单列。归档保持摘要，点击结果可定位到全文。
+
+有合适的项目图时，采集程序从 README 中选取同仓库的 JPG、PNG 或静态 WebP，检查地址、尺寸及 2 MiB 大小限制。图片按需从 GitHub 加载，可以点开原图及出处。没有合格配图或图片失效时直接阅读文字。
+
 ## 发刊与补发
 
 - 北京时间 07:00 由 [Termux 任务](scripts/HK1.md) 首发。07:45 [Actions](.github/workflows/digest.yml) 定时巡检，也可在 main 上手动运行。两端都用 `python3 -m pipeline.daily push`。main 上的内容推送只做测试与部署。
