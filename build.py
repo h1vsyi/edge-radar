@@ -12,7 +12,7 @@ for cat,keys in zip(cats,groups):
  for key in keys.split():
   ET.SubElement(node,'outline',type='rss',text=key,xmlUrl=urls[key])
 node=ET.SubElement(doc.find('body'),'outline',text='项目雷达')
-ET.SubElement(node,'outline',type='rss',text='GitHub 高星与 AI 固件开发',xmlUrl='https://h1vsyi.github.io/edge-radar/projects.xml')
+ET.SubElement(node,'outline',type='rss',text='GitHub 高星与 AI 固件开发',xmlUrl='https://rss.chenpinyi.tech/projects.xml')
 ET.ElementTree(doc).write('docs/edge.opml',encoding='utf-8',xml_declaration=True)
 if '--opml' in sys.argv:sys.exit()
 now=dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))
@@ -52,7 +52,7 @@ old.write_text(json.dumps(dict(time=now.strftime('%Y-%m-%d %H:%M'),items=sorted(
 print(len(items))
 feed=ET.Element('rss',version='2.0')
 channel=ET.SubElement(feed,'channel')
-for k,v in [('title','Edge Radar · GitHub 高星与 AI 固件开发'),('link','https://h1vsyi.github.io/edge-radar/'),('description','活跃项目与 AI 辅助嵌入式开发工具')]:
+for k,v in [('title','Edge Radar · GitHub 高星与 AI 固件开发'),('link','https://rss.chenpinyi.tech/'),('description','活跃项目与 AI 辅助嵌入式开发工具')]:
  ET.SubElement(channel,k).text=v
 for a in items:
  if a['c'] not in (4,5):continue
