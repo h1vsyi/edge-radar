@@ -11,12 +11,12 @@
 const $=s=>document.querySelector(s), el=(tag,str)=>{let n=document.createElement(tag);n.textContent=str;return n}
 fetch('news.json').then(r=>r.json()).then(({time,items})=>{
 let current=0,q=el('input','');q.type='search';q.placeholder='搜索标题或来源';q.oninput=draw
-;['全部','嵌入式 AI','固件开发','AI 编程工具','开源周刊','GitHub 高星'].forEach((s,i)=>{let b=el('button',s);b.onclick=()=>{current=i;draw()};$('nav').append(b)})
+;['全部','嵌入式 AI','固件开发','AI 编程工具','开源周刊','GitHub 高星','AI × 固件'].forEach((s,i)=>{let b=el('button',s);b.onclick=()=>{current=i;draw()};$('nav').append(b)})
 $('nav').append(q)
 function draw(){
 document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===current))
 const list=items.filter(x=>(!current||x.c===current-1)&&[x.s,x.t,x.desc].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))
-$('aside').textContent=(current===5?'★ ≥ 1,000 · 按推送日期排序 · ':'')+list.length+' 条 · 北京时间 '+time+' 更新'
+$('aside').textContent=(current===6?'ESP32 × MCP · ':current===5?'★ ≥ 1,000 · 按推送日期排序 · ':'')+list.length+' 条 · 北京时间 '+time+' 更新'
 $('main').replaceChildren()
 for(const x of list){let row=el('article',''),a=el('a',x.t);a.href=x.u;a.target='_blank';a.rel='noopener noreferrer';if(x.desc)a.append(el('span',x.desc));row.append(el('small',x.stars?'★ '+x.stars.toLocaleString():x.s),a,el('time',x.d));$('main').append(row)}
 if(!list.length)$('main').textContent='没有匹配的条目，试试其他关键词。'
