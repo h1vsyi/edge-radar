@@ -1,62 +1,107 @@
-import os,subprocess,json,datetime as dt,email.utils,sys,re
+"""Curated catalog + narrowly matched GitHub projects. No external Python deps."""
+import json,datetime as dt,subprocess,sys,re,os
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from xml.etree import ElementTree as ET
-from urllib.parse import urlsplit
-cats=['嵌入式 AI','固件开发','AI 编程工具','开源周刊','GitHub 高星']
-groups=['Hackaday CNX Embedded ESP-DL','Espressif ESP-IDF Zephyr Arduino','Claude-Code Codex OpenCode Simon GitHub-AI','GitHub-Weekly HelloGitHub']
-doc=ET.fromstring('<opml version="2.0"><head><title>Edge Radar</title></head><body/></opml>')
-urls=dict(line.split() for line in open('sources.txt') if line.strip())
-for cat,keys in zip(cats,groups):
- node=ET.SubElement(doc.find('body'),'outline',text=cat)
- for key in keys.split():
-  ET.SubElement(node,'outline',type='rss',text=key,xmlUrl=urls[key])
-node=ET.SubElement(doc.find('body'),'outline',text='项目雷达')
-ET.SubElement(node,'outline',type='rss',text='GitHub 高星与 AI 固件开发',xmlUrl='https://rss.chenpinyi.tech/projects.xml')
-ET.ElementTree(doc).write('docs/edge.opml',encoding='utf-8',xml_declaration=True)
-if '--opml' in sys.argv:sys.exit()
+from email.utils import format_datetime
+
+base='https://rss.chenpinyi.tech/'
 now=dt.datetime.now(dt.timezone(dt.timedelta(hours=8)))
-old=Path('docs/news.json')
-cache=json.loads(old.read_text())['items'] if old.exists() else []
-def get(key):
+local='--local' in sys.argv
+out=Path('docs')
+cache=Path('snapshot.json')
+previous=json.loads(cache.read_text()) if cache.exists() else {'items':[]}
+old={x['id'].lower():x for x in previous['items']}
+def api(path):
+ return json.loads(subprocess.check_output(['gh','api',path],timeout=28))
+def read(spec):
+ name,title,cat,hw,summary,tip,keywords=spec.strip().split('|')
+ if local and name.lower() in old:
+  row=old[name.lower()].copy()
+  row.update(title=title,cat=cat,hw=hw.split(),summary=summary,tip=tip,keywords=keywords,edited=True)
+  return row
  try:
-  data=Path('../rss',key).read_bytes() if '--local' in sys.argv else subprocess.check_output(['curl','--proto','=https','--proto-redir','=https','-fsSL','--max-time','35','--max-filesize','6000000',urls[key]])
-  root=ET.fromstring(data)
-  out=[]
-  for item in root.findall('.//item') or root.findall('.//{*}entry'):
-   t=' '.join((item.findtext('{*}title') or '').split())
-   link=item.find('{*}link')
-   u=link.get('href') or link.text or ''
-   if not t or urlsplit(u).scheme!='https' or not urlsplit(u).hostname:continue
-   d=item.findtext('pubDate') or item.findtext('{*}updated') or ''
-   try:date=email.utils.parsedate_to_datetime(d).date().isoformat()
-   except Exception:date=d[:10]
-   if key=='Codex' and 'alpha' in t and out: continue
-   out.append(dict(c=next(i for i,g in enumerate(groups) if key in g.split()),s=key,t=t,u=u,d=date))
-  if out:return out[:(10 if key=='GitHub-Weekly' else 5)]
- except Exception as e:print(key,e)
- return [a for a in cache if a['s']==key]
-with ThreadPoolExecutor(6) as pool:items=sum(pool.map(get,urls),[])
-for topic in ['embedded','edge-ai','ai-coding','coding-agent','firmware-ai']:
+  if local:r=json.loads(Path('../meta/'+name.split('/')[1]+'.json').read_text())
+  else:r=api('repos/'+name)
+  if r['archived'] or r.get('disabled'):return
+  return record(r,title,cat,hw,summary,tip,keywords,True)
+ except Exception as e:
+  print('Using saved profile',name,e)
+  return old.get(name.lower())
+def record(r,title,cat,hw,summary,tip,keywords,edited):
+ name=r['full_name']
+ assert re.fullmatch(r'[\w.-]+/[\w.-]+',name)
+ return dict(id=name,title=title,cat=cat,hw=hw.split(),summary=summary,tip=tip,keywords=keywords,
+  stars=int(r['stargazers_count']),date=r['pushed_at'][:10],language=r['language'] or '—',edited=edited)
+# Only match explicit hardware + an identifiable application. Avoid inferring benchmark results.
+targets=[('ESP32',r'esp[- ]?32'),('Jetson','jetson'),('RK3588','rk3588'),('树莓派',r'raspberry[ -]?pi'),('STM32','stm32')]
+tasks=[
+ ('AI 开发工具',r'\bmcp\b.{0,35}(debug|firmware|flash|serial)|(debug|firmware|flash|serial).{0,35}\bmcp\b','通过 MCP 让 AI 编程助手参与{h}固件开发或调试。','确认调试接口和工具权限，先在测试板验证。'),
+ ('视觉感知',r'object detection|目标检测','围绕{h}实现目标检测，从图像或视频中定位物体。','查看支持的权重、输入尺寸和摄像头接口。'),
+ ('语音交互',r'voice assistant|语音助手','用{h}构建语音助手，让用户通过说话与设备交互。','核对收音硬件，以及识别和对话是否依赖云服务。'),
+ ('语音交互',r'speech recognition|speech.to.text|语音识别','为{h}提供语音识别方案，将声音转为文字或控制指令。','先查看语言支持和联网要求。'),
+ ('端侧大模型',r'local llm|llm inference|local large language model|本地大模型','探索在{h}上进行本地大语言模型推理，适合评估离线应用。','核对所需内存、模型格式和加速后端。')]
+def extra(text):
+ features={'offline':'离线模式','wake word':'唤醒词','tts':'语音合成','vad':'人声检测','segmentation':'分割','tensorrt':'TensorRT','onnx':'ONNX','camera':'摄像头','servo':'舵机','esp32-s3':'ESP32-S3','openai':'OpenAI','gemini':'Gemini','arduino':'Arduino','bluetooth':'蓝牙'}
+ hits=[v for k,v in features.items() if k in text]
+ return ('简介还提到'+'、'.join(hits[:3])+'。') if hits else ''
+def classify(r):
+ if r.get('fork') or r.get('archived') or r.get('disabled') or r['stargazers_count']<50:return
+ if r['pushed_at'][:10]<(now.date()-dt.timedelta(days=180)).isoformat():return
+ text=(r.get('description') or '').lower()
+ if re.search(r'awesome|curated|collection|bookmark|newsletter|资源汇总|tutorials|cheatsheet',text):return
+ for h,rx in targets:
+  if re.search(rx,text):
+   for cat,pat,desc,tip in tasks:
+    if re.search(pat,text):
+     return record(r,r['name'],cat,h,desc.format(h=' '+h+' ') + extra(text),tip,' '.join(r.get('topics',[])[:12]),False)
+def discover():
+ found={}
+ for query in ['esp32+voice+assistant','esp32+mcp','jetson+object+detection','rk3588+llm','raspberry+pi+speech+recognition','esp32+object+detection','stm32+speech+recognition','raspberry+pi+local+llm']:
+  try:
+   for r in api('search/repositories?q='+query+'+in:description+stars:%3E=50+archived:false+fork:false&sort=updated&per_page=25')['items']:
+    x=classify(r)
+    if x and x['id'].lower() not in items:found[x['id'].lower()]=x
+  except Exception as e:print('Search failed',query,e)
+ return sorted(found.values(),key=lambda x:x['date'],reverse=True)[:18]
+with ThreadPoolExecutor(5) as pool: curated=list(filter(None,pool.map(read,Path('catalog.txt').read_text().splitlines())))
+assert len(curated)>=20
+items={p['id'].lower():p for p in curated}
+auto=[] if local else discover()
+if not auto:auto=[x for x in old.values() if not x['edited']]
+for x in auto:items.setdefault(x['id'].lower(),x)
+projects=list(items.values())
+assert all(re.search('[一-龥]',p['summary']) and p['tip'] and p['hw'] for p in projects)
+# Fetch official stable release notices independently from project discovery.
+def valid_tag(tag):
+ return bool(re.fullmatch(r'[vb]?\d+(?:[._-]\d+)*(?:[a-z])?',tag,re.I))
+def release(p):
+ saved=next((r for r in previous.get('releases',[]) if r['id']==p['id'] and valid_tag(r['tag'])),None)
+ if local:return saved
  try:
-  url='search/repositories?q=topic:'+topic+'+stars:%3E%3D1000+archived:false&sort=updated&per_page=6'
-  if topic=='firmware-ai':url='search/repositories?q=esp32+MCP+in:name,description+stars:%3E%3D10+archived:false&sort=stars&per_page=6'
-  repos=json.loads(subprocess.check_output(['gh','api',url]))['items']
-  for r in repos:
-   if not any(a['u']==r['html_url'] for a in items):
-    items.append(dict(c=5 if topic=='firmware-ai' else 4,s=topic,t=r['full_name'],u=r['html_url'],d=r['pushed_at'][:10],stars=r['stargazers_count'],desc=(r['description'] or '')[:150]))
- except Exception as e:print(e)
-if not any(a['c']==4 for a in items):items.extend(a for a in cache if a['c']==4)
-assert len(items)>20
-old.write_text(json.dumps(dict(time=now.strftime('%Y-%m-%d %H:%M'),items=sorted(items,key=lambda a:a['d'],reverse=True)),ensure_ascii=False))
-print(len(items))
+  xml=subprocess.check_output(['curl','-fsSL','--max-time','14','https://github.com/'+p['id']+'/releases.atom'])
+  for e in ET.fromstring(xml).findall('{*}entry'):
+   url=e.find('{*}link').get('href')
+   if not url.startswith('https://github.com/'+p['id']+'/releases/tag/'): continue
+   tag=url.split('/tag/')[-1]
+   if not valid_tag(tag):continue
+   return dict(id=p['id'],tag=tag[:60],date=e.findtext('{*}updated')[:10],url=url)
+ except Exception:pass
+ return saved
+with ThreadPoolExecutor(5) as pool: releases=sorted(filter(None,pool.map(release,curated)),key=lambda r:r['date'],reverse=True)
+data=dict(time=now.strftime('%Y-%m-%d %H:%M'),items=projects,releases=releases)
+(out/'news.json').write_text(json.dumps(data,ensure_ascii=False))
 feed=ET.Element('rss',version='2.0')
 channel=ET.SubElement(feed,'channel')
-for k,v in [('title','Edge Radar · GitHub 高星与 AI 固件开发'),('link','https://rss.chenpinyi.tech/'),('description','活跃项目与 AI 辅助嵌入式开发工具')]:
- ET.SubElement(channel,k).text=v
-for a in items:
- if a['c'] not in (4,5):continue
- node=ET.SubElement(channel,'item')
- for k,v in [('title',a['t']+" · ★ "+str(a['stars'])),('link',a['u']),('guid',a['u']),('description',a['desc'])]:
-  ET.SubElement(node,k).text=v
-ET.ElementTree(feed).write('docs/projects.xml',encoding='utf-8',xml_declaration=True)
+def fields(parent,**kwargs):
+ for k,v in kwargs.items():ET.SubElement(parent,k).text=v
+fields(channel,title='Edge Radar · 端侧 AI 开源项目',link=base,description='嵌入式智能与硬件开发精选',lastBuildDate=format_datetime(now))
+for p in sorted(projects,key=lambda p:p['date'],reverse=True):
+ url='https://github.com/'+p['id']
+ fields(ET.SubElement(channel,'item'),title=p['title']+' · '+p['cat'],link=url,guid=url,description=p['summary']+' '+p['tip'])
+ET.ElementTree(feed).write(out/'projects.xml',encoding='utf-8',xml_declaration=True)
+opml=ET.fromstring('<opml version="2.0"><head><title>Edge Radar</title></head><body/></opml>')
+for label,url in [('端侧 AI 项目精选',base+'projects.xml')]+[(p['title'],'https://github.com/'+p['id']+'/releases.atom') for p in curated if any(r['id']==p['id'] for r in releases)]:
+ ET.SubElement(opml.find('body'),'outline',text=label,type='rss',xmlUrl=url)
+ET.ElementTree(opml).write(out/'edge.opml',encoding='utf-8',xml_declaration=True)
+print(len(projects),'projects',len(releases),'release feeds')
