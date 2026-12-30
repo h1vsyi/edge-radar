@@ -5,13 +5,14 @@ const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const pad = n => String(n).padStart(2, '0');
 const paths = {
-  left:'M15 5l-7 7 7 7', right:'M9 5l7 7-7 7',
+  left:'M20 12H4m7-7-7 7 7 7', right:'M4 12h16m-7-7 7 7-7 7',
   out:'M5 19 19 5M6 5h13v13', plus:'M4 12h16M12 4v16',
   chip:'M5 5h14v14H5zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
   play:'M5 3v18l15-9z', star:'m12 2 3 6.5 7 1-5 5 1 7-6-3.4-6 3.4 1-7-5-5 7-1z'
 };
 const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name]}"/></svg>`;
-const tags = p => `<span class="tag">${esc(p.category)}</span>` +
+const colors = {'智能硬件':'pink','语音交互':'mint','端侧推理':'blue','机器视觉':'coral','开发工具':'yellow'};
+const tags = p => `<span class="tag ${colors[p.category] || ''}">${esc(p.category)}</span>` +
   p.chips.map(c => `<span class="tag">${esc(c)}</span>`).join('');
 const cache = new Map();
 async function get(key) {
@@ -24,10 +25,10 @@ async function get(key) {
 }
 
 function pager(dates, i) {
-  const link = (date, label, content) => date
-    ? `<a class="key" aria-label="${label}" href="#issue/${esc(date)}">${content}</a>`
-    : `<span class="key" aria-disabled="true">${content}</span>`;
-  return `<div class="pager">${link(dates[i+1], '上一期', icon('left')+'上一期')}${link(dates[i-1], '下一期', '下一期'+icon('right'))}</div>`;
+  const link = (date, text) => date
+    ? `<a class="key" href="#issue/${esc(date)}">${text}</a>`
+    : `<span class="key" aria-disabled="true">${text}</span>`;
+  return `<div class="pager">${link(dates[i+1], icon('left')+'上一期')}${link(dates[i-1], '下一期'+icon('right'))}</div>`;
 }
 // A missing external illustration must never hide or block the article.
 main.addEventListener('error', event => {
@@ -63,27 +64,30 @@ function card(p, i) {
     <dl><dt>${icon('chip')}适用硬件</dt><dd>${esc(p.hardware)}</dd>
     <dt>${icon('play')}上手建议</dt><dd>${esc(p.start)}</dd></dl>
     <div class="actions">
-      <details><summary>${icon('plus')}核心看点 <span>${p.points.length}</span></summary>
+      <details><summary>${icon('plus')}核心看点 <span>${pad(p.points.length)}</span></summary>
       <ul>${p.points.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details>
-      <a class="key github" ${link}>查看 GitHub ${icon('out')}</a>
+      <a class="key pink" ${link}>查看 GitHub ${icon('out')}</a>
     </div></article>`;
 }
 function edition(issue, dates, i) {
   const no = dates.length-i;
   const day = '日一二三四五六'[new Date(issue.date).getUTCDay()];
+  const covers = {'2026-12-27':'voice','2026-12-28':'wand','2026-12-29':'bird'};
+  const art = covers[issue.date] || (issue.items[0].category === '语音交互' ? 'voice' : 'radio');
   document.title = issue.title + ' · Edge Radar';
-  return `<section class="cover">
+  return `<section class="paper cover">
     <div class="strip">
-      <div><b>第 ${String(no).padStart(3,'0')} 期</b> <time datetime="${esc(issue.date)}">${esc(issue.date).replaceAll("-", " / ")}</time> 周${day}</div>
+      <div><b>第 ${String(no).padStart(3,'0')} 期</b> <time>${esc(issue.date)}</time> 周${day}</div>
       ${pager(dates,i)}
     </div>
     <div class="intro">
+      <img src="assets/${art}.svg" alt="" width="166" height="142">
       <h1>${esc(issue.title)}</h1><p>${esc(issue.lead)}</p>
     </div>
     </section>
     <div class="rule">本期精选 <b>${issue.items.length} 项</b></div>
     ${issue.items.map(card).join('')}
-    <div class="bottom">${pager(dates,i)}<a class="key" href="#archive">往期归档 ${icon('right')}</a></div>`;
+    <div class="bottom">${pager(dates,i)}<a class="key yellow" href="#archive">往期归档 ${icon('right')}</a></div>`;
 }
 
 function archive(issues) {
@@ -178,7 +182,7 @@ async function route() {
   } catch (err) {
     if (current!==revision) return;
     main.innerHTML = `<section class="paper empty" role="alert"><p>${err.message==='missing'?'没有找到这一期。':'日报加载失败，请检查网络后重试。'}</p>
-      <a class="key" href="#today">回到今日</a> <button class="key">重新加载</button></section>`;
+      <a class="key yellow" href="#today">回到今日</a> <button class="key">重新加载</button></section>`;
     main.querySelector('button').onclick = ()=>location.reload();
   } finally {
     if (current===revision) {main.removeAttribute('aria-busy');wantSearch=false;}
