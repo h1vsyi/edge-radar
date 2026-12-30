@@ -1,5 +1,61 @@
 [
   {
+    "date": "2026-12-31",
+    "title": "板卡上的语音转写、NPU 推理与中英听写",
+    "items": [
+      {
+        "repo": "alphacep/vosk-api",
+        "category": "语音交互",
+        "chips": [
+          "Android"
+        ],
+        "title": "离线流式语音识别多语言绑定",
+        "hook": "在 Android 或树莓派上离线转写连续语音，不依赖网络。",
+        "hardware": "文档列出 Raspberry Pi 与 Android 手机等平台，并支持多种语言绑定；具体芯片未注明"
+      },
+      {
+        "repo": "NotPunchnox/rkllama",
+        "category": "端侧推理",
+        "chips": [
+          "RK3588"
+        ],
+        "title": "Rockchip NPU 上的本地 LLM 服务",
+        "hook": "在 Orange Pi 上把模型跑在 NPU，并用 Ollama 风格接口调用。",
+        "hardware": "需 Rockchip RK3588(S) 或 RK3576 平台，文档列出 Orange Pi 5 系列与 Radxa Rock 4d"
+      },
+      {
+        "repo": "happyme531/open_rknpu2_lm_infer",
+        "category": "端侧推理",
+        "chips": [
+          "RK3588"
+        ],
+        "title": "完全开源的 RK3588 NPU 推理引擎",
+        "hook": "想改 RKNPU2 推理链路时，用开源算子库替换厂商闭源库。",
+        "hardware": "README 指向 RK3588 NPU；未列出具体开发板型号和系统版本"
+      },
+      {
+        "repo": "Edge0-AI/Edge0",
+        "category": "端侧推理",
+        "chips": [
+          "Linux"
+        ],
+        "title": "端侧流式 MoE 推理统一引擎",
+        "hook": "在 macOS、Android 或单 GPU 机器上跑同一份大模型权重。",
+        "hardware": "149B/120B 需 NVIDIA GPU（CUDA 13）或 Apple Silicon macOS Metal；35B 覆盖多平台 CPU/Vulkan/Metal"
+      },
+      {
+        "repo": "AstraFoundry/Arion",
+        "category": "语音交互",
+        "chips": [
+          "CPU"
+        ],
+        "title": "本地优先的中英混合语音听写",
+        "hook": "按住快捷键说中英混排的话，松开把文本送进当前编辑器。",
+        "hardware": "文档支持 macOS Apple Silicon 与 Windows x64；离线听写需先下载并校验模型包"
+      }
+    ]
+  },
+  {
     "date": "2026-12-30",
     "title": "桌面机器人唤醒后，屏幕表情与语音开始连续对话",
     "items": [

@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-31",
+  "title": "板卡上的语音转写、NPU 推理与中英听写",
+  "lead": "在 Android 或树莓派上离线转写连续语音，在 Rockchip 开发板上把大模型交给 NPU，在编辑器里按住快捷键说中英混排的话。",
+  "items": [
+    {
+      "repo": "alphacep/vosk-api",
+      "category": "语音交互",
+      "chips": [
+        "Android"
+      ],
+      "title": "离线流式语音识别多语言绑定",
+      "hook": "在 Android 或树莓派上离线转写连续语音，不依赖网络。",
+      "review": "云端语音识别要连网，隐私和延迟都难控制。Vosk 提供流式 API，麦克风音频持续送入后逐步返回识别文本，支持 20 多种语言和方言，可动态调整词表。同一套绑定覆盖 Python、Java、C++、Rust、Go 等语言，方便把识别放进本地应用。",
+      "detail": "Vosk 的模型体积小，却支持连续大词汇量转写和说话人识别，适合从树莓派或 Android 手机一直扩到更大集群。它也给聊天机器人、智能家居和虚拟助手供识别能力，也可为影片生成字幕或转写讲座访谈。README 未列出具体端侧芯片型号，绑定与模型选择需按目标平台自行确认。",
+      "hardware": "文档列出 Raspberry Pi 与 Android 手机等平台，并支持多种语言绑定；具体芯片未注明",
+      "start": "用 Python 绑定载入一个语言模型，喂入一段短语音，观察流式识别文本是否逐步出现。",
+      "points": [
+        "支持 20 多种语言与方言，模型体积小",
+        "提供七种以上编程语言绑定，可从小设备扩到集群"
+      ],
+      "stars": 15342
+    },
+    {
+      "repo": "NotPunchnox/rkllama",
+      "category": "端侧推理",
+      "chips": [
+        "RK3588"
+      ],
+      "title": "Rockchip NPU 上的本地 LLM 服务",
+      "hook": "在 Orange Pi 上把模型跑在 NPU，并用 Ollama 风格接口调用。",
+      "review": "想在 Rockchip 开发板上跑本地大模型，常见做法只能靠 CPU。RKLLama 把 rkllm 与 rknn 模型交给 NPU 推理，并提供兼容 Ollama 的 API 与部分 OpenAI 接口。它支持流式与非流式请求、消息历史和工具调用，还能从 Hugging Face 直接拉取模型。",
+      "detail": "它允许多个 RKLLM 与 RKNN 模型同时驻留内存，新请求到达时按需加载，闲置超时或内存不足时卸载最久未用的模型。每个模型会为同一模型的各聊天会话自动保存 prompt cache，切回旧会话时可直接恢复历史。README 只说明可用性，未给出具体上下文上限，容量需按板卡实测。",
+      "hardware": "需 Rockchip RK3588(S) 或 RK3576 平台，文档列出 Orange Pi 5 系列与 Radxa Rock 4d",
+      "start": "在支持的板卡上启动服务并加载一个模型，用 curl 请求 /api/tags 看模型列表是否返回。",
+      "points": [
+        "兼容 Ollama 与部分 OpenAI 接口，支持工具调用",
+        "多模型动态加载卸载，按会话保存 prompt cache"
+      ],
+      "stars": 635
+    },
+    {
+      "repo": "happyme531/open_rknpu2_lm_infer",
+      "category": "端侧推理",
+      "chips": [
+        "RK3588"
+      ],
+      "title": "完全开源的 RK3588 NPU 推理引擎",
+      "hook": "想改 RKNPU2 推理链路时，用开源算子库替换厂商闭源库。",
+      "review": "厂商 rknn-llm SDK 是闭源黑盒，想优化算子或加新模型都得等官方。open_rknpu2_lm_infer 建在开源 RKNPU2 算子上，提供 CLI、终端聊天与 OpenAI 兼容 API。支持流式输出、思考模式、函数调用和前缀缓存，可加载混合 W4/W8 量化或 MoE 模型。",
+      "detail": "权重按需通过 mmap 加载，MoE 模型可选择专家全驻留，或从磁盘流式读取压缩专家权重并配合每层 NPU 缓存。另一条路线是用 Qwen3.5 MTP 或匹配的 draft 模型做投机解码，再由目标模型校验。README 给出长上下文下的峰值内存对比表，并注明相关数据由作者测得。",
+      "hardware": "README 指向 RK3588 NPU；未列出具体开发板型号和系统版本",
+      "start": "用单二进制加载一个小模型并开启流式输出，观察 CLI 聊天与 OpenAI 接口是否都可用。",
+      "points": [
+        "基于开源 RKNPU2 算子库，不依赖厂商闭源库",
+        "支持混合 W4/W8、MoE 流式专家与投机解码"
+      ],
+      "stars": 176
+    },
+    {
+      "repo": "Edge0-AI/Edge0",
+      "category": "端侧推理",
+      "chips": [
+        "Linux"
+      ],
+      "title": "端侧流式 MoE 推理统一引擎",
+      "hook": "在 macOS、Android 或单 GPU 机器上跑同一份大模型权重。",
+      "review": "大稀疏 MoE 模型想跑在消费级硬件上，通常要按平台换引擎。Edge0 提供统一的 edge0-infer，同一份权重用 CLI、本地 OpenAI 兼容服务或聊天示例调用，把 35B 模型带到 macOS、iOS、Android 与 Windows，145B 与 120B 走另一套引擎。",
+      "detail": "平台支持按模型区分：145B 与 120B 只在 Linux 或 Windows 的 NVIDIA GPU（CUDA 13）以及 Apple Silicon 的 macOS Metal 上运行；35B 则覆盖 CPU、Vulkan 与 Metal，并延伸到 iOS 与 Android。配置文件按模型目录自动选择引擎。README 注明 8B checkpoint 已有，但原生引擎支持仍计划中。",
+      "hardware": "149B/120B 需 NVIDIA GPU（CUDA 13）或 Apple Silicon macOS Metal；35B 覆盖多平台 CPU/Vulkan/Metal",
+      "start": "下载 35B 权重后用 edge0-infer chat 启动一次本地对话，观察是否自动选择对应引擎。",
+      "points": [
+        "一个 C++ API 跨多个平台调用同一模型权重",
+        "按模型目录自动选择 edge0-strata 或 GGML 原生引擎"
+      ],
+      "stars": 10719
+    },
+    {
+      "repo": "AstraFoundry/Arion",
+      "category": "语音交互",
+      "chips": [
+        "CPU"
+      ],
+      "title": "本地优先的中英混合语音听写",
+      "hook": "按住快捷键说中英混排的话，松开把文本送进当前编辑器。",
+      "review": "中英混合、术语夹杂的句子常被离线听写识别错，云听写又会把原始音频传出。Arion 在设备上运行 Qwen3-ASR 1.7B，按住全局快捷键即可录音，松开后把文本插入编辑器；也提供离线全拼输入法宿主和学用户修改的纠错机制。",
+      "detail": "流式草稿只出现在浮动条里，松开时才提交到编辑器，密码框会自动跳过。可选的润色在松开后运行，按当前可见窗口与光标上下文去掉口头语、纠正中途改口，并按目标应用格式化文本；本地用 Qwen3.5-2B，也可选择显式启用云端模型但音频仍留在本机。",
+      "hardware": "文档支持 macOS Apple Silicon 与 Windows x64；离线听写需先下载并校验模型包",
+      "start": "用默认按住快捷键说一句中英混排的话，观察松开后文本插入位置与草稿是否一致。",
+      "points": [
+        "离线全拼输入法与听写共用系统 IME 宿主",
+        "润色阶段可接入云端模型，原始音频不离本机"
+      ],
+      "stars": 231
+    }
+  ]
+}
