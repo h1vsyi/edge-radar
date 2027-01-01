@@ -1,5 +1,43 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "先听听麦克风里有什么",
+    "items": [
+      {
+        "repo": "andrisgauracs/whistle-esp32",
+        "category": "语音交互",
+        "chips": [
+          "ESP32"
+        ],
+        "title": "Whistle 听懂了就闪个灯",
+        "hook": "按下按钮说一句英文，板上的灯就能按你说的颜色闪烁。",
+        "hardware": "ESP32-S3 N16R8、INMP441 麦克风和一个按钮。"
+      },
+      {
+        "repo": "ruisv/rcdl",
+        "category": "机器视觉",
+        "chips": [
+          "RK3588",
+          "RK3576"
+        ],
+        "title": "RCDL 给一帧画面安排好去路",
+        "hook": "视频解码、缩放和推理各有专用硬件，难处在于把它们接起来。",
+        "hardware": "瑞芯微 RK3588、RK3588S 或 RK3576。"
+      },
+      {
+        "repo": "VoxNexusAI/voxnexus-mt.cpp",
+        "category": "端侧推理",
+        "chips": [
+          "Android",
+          "CPU"
+        ],
+        "title": "VoxNexus 把翻译装进手机",
+        "hook": "一条短句的翻译还没出来，下一句已经到了，该怎么办？",
+        "hardware": "测试平台包括 Android 和 Linux x86-64，旧款安卓设备要核对指令集。"
+      }
+    ]
+  },
+  {
     "date": "2026-12-31",
     "title": "板卡上的语音转写、NPU 推理与中英听写",
     "items": [
