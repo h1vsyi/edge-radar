@@ -1,5 +1,43 @@
 [
   {
+    "date": "2027-01-02",
+    "title": "从树莓派唤醒到手机离线推理",
+    "items": [
+      {
+        "repo": "huangjunsen0406/py-xiaozhi",
+        "category": "语音交互",
+        "chips": [
+          "Raspberry Pi",
+          "Jetson Nano"
+        ],
+        "title": "Python 多模态语音交互框架",
+        "hook": "在桌面或 ARM 开发板上接入实时语音、摄像头和 MCP 工具。",
+        "hardware": "Windows、macOS、Linux 及 Raspberry Pi、Jetson Nano 等 ARM 平台；需麦克风、扬声器和网络"
+      },
+      {
+        "repo": "llamatik/Llamatik",
+        "category": "端侧推理",
+        "chips": [
+          "Android",
+          "iOS"
+        ],
+        "title": "Kotlin 多平台本地推理 SDK",
+        "hook": "用同一套 Kotlin 接口在 Android、iOS 和桌面上加载本地模型。",
+        "hardware": "Android、iOS、桌面与 WASM；模型文件需自行下载，联网功能可选"
+      },
+      {
+        "repo": "fypklanfanqie/local-llm-with-character-setting-Arknights",
+        "category": "端侧推理",
+        "chips": [
+          "Android"
+        ],
+        "title": "Android 端 MNN 角色聊天应用",
+        "hook": "在手机上用 MNN 本地推理与角色对话，数据留在设备内。",
+        "hardware": "Android 应用，MNN 预编译库限定 arm64-v8a；端侧模型需下载到设备"
+      }
+    ]
+  },
+  {
     "date": "2027-01-01",
     "title": "先听听麦克风里有什么",
     "items": [

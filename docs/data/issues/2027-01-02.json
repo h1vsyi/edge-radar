@@ -1,0 +1,63 @@
+{
+  "date": "2027-01-02",
+  "title": "从树莓派唤醒到手机离线推理",
+  "lead": "py-xiaozhi 用麦克风和扬声器跑通一次唤醒问答，Llamatik 让同一套 Kotlin 接口在移动端加载本地模型，罗德岛通讯终端则在飞行模式下用 MNN 继续角色对话。",
+  "items": [
+    {
+      "repo": "huangjunsen0406/py-xiaozhi",
+      "category": "语音交互",
+      "chips": [
+        "Raspberry Pi",
+        "Jetson Nano"
+      ],
+      "title": "Python 多模态语音交互框架",
+      "hook": "在桌面或 ARM 开发板上接入实时语音、摄像头和 MCP 工具。",
+      "review": "想在树莓派或 Jetson 上接语音与视觉，往往要自己串联 Opus 流、唤醒词和摄像头。py-xiaozhi 以 Python 异步架构组织音频会话、视觉输入与工具插件，提供 PySide6 GUI、TUI 和 GPIO 模式，并支持 Sherpa-ONNX 离线唤醒词及 WebSocket、MQTT 通信。",
+      "detail": "项目解析 Opus RFC 6716 的 TOC 帧头做自动分包，媒体层用 MediaPlayer、AudioMixer 和 FFmpeg AudioDecoder 解耦音源，并带 WebRTC APM 回声消除。MCP 工具以 JSON-RPC 2.0 模块扩展，内置摄像头、截图和音量控制；核心对话依赖稳定网络与 AI 服务，摄像头功能需要 OpenCV 与相机。",
+      "hardware": "Windows、macOS、Linux 及 Raspberry Pi、Jetson Nano 等 ARM 平台；需麦克风、扬声器和网络",
+      "start": "先不接相机，用麦克风和扬声器完成一次唤醒与问答，观察状态切换。",
+      "points": [
+        "Sherpa-ONNX 离线唤醒词",
+        "MCP JSON-RPC 2.0 插件与外部 ZIP 导入"
+      ],
+      "stars": 3601
+    },
+    {
+      "repo": "llamatik/Llamatik",
+      "category": "端侧推理",
+      "chips": [
+        "Android",
+        "iOS"
+      ],
+      "title": "Kotlin 多平台本地推理 SDK",
+      "hook": "用同一套 Kotlin 接口在 Android、iOS 和桌面上加载本地模型。",
+      "review": "移动端接入本地模型时，各平台的 llama.cpp、Whisper 绑定常要分别维护。Llamatik 用统一 Kotlin API 封装 llama.cpp 文本生成、whisper.cpp 语音转文字和 stable-diffusion.cpp 图像生成，并附带 RAG、Agent DSL 与 Assistant 门面，覆盖 Android、iOS、桌面和 WASM。",
+      "detail": "Agent 平台把工具调用做成权限、确认、执行、审计四段，内置日历、提醒、打开 URL 和通知等九类工具，对话为持久化记忆提供五类策略。模型与语音均可离线；新增的 web.search、web.fetch 是可选工具且必须先征得同意，远程分享模型也需自行开启。",
+      "hardware": "Android、iOS、桌面与 WASM；模型文件需自行下载，联网功能可选",
+      "start": "在示例应用加载一个小型 GGUF，离线生成一段文本并观察流式回调。",
+      "points": [
+        "Agent 平台含权限、确认、审计流程",
+        "LoRA 适配器可加载、叠加和热切换"
+      ],
+      "stars": 263
+    },
+    {
+      "repo": "fypklanfanqie/local-llm-with-character-setting-Arknights",
+      "category": "端侧推理",
+      "chips": [
+        "Android"
+      ],
+      "title": "Android 端 MNN 角色聊天应用",
+      "hook": "在手机上用 MNN 本地推理与角色对话，数据留在设备内。",
+      "review": "角色扮演应用若每次调用云端，离线时就用不了。罗德岛通讯终端把 MNN 本地推理嵌进 Android 应用，提供 CPU、OpenCL GPU 和 QNN NPU 后端选择，并把世界观、世界书和角色人设注入对话；会话、模型校验与聊天记录都保存在设备内，可全程离线推理。",
+      "detail": "后端选择上，GPU 失败会回退 CPU；本地思考分 AUTO、SHORT、MEDIUM、LONG 四级，并可按上下文预算动态缩减历史。实验性加速只有通过真机基准认证才启用，避免未验证特性直接下发；模型下载支持多镜像、断点续传和 SHA-256 校验。云端 API 与部分 TTS 功能需要联网或 Key。",
+      "hardware": "Android 应用，MNN 预编译库限定 arm64-v8a；端侧模型需下载到设备",
+      "start": "下载一个 MNN 模型后切飞行模式，发一条角色消息确认离线可推理。",
+      "points": [
+        "CPU、GPU、NPU 后端可自适应或强制指定",
+        "SillyTavern 世界书 JSON 可导入"
+      ],
+      "stars": 109
+    }
+  ]
+}
