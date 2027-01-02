@@ -1,4 +1,4 @@
-"""Single source of truth: dated issues. All derived files must agree exactly."""
+"""Single source of truth: dated issues + desensitized daily status. All derived files must agree exactly."""
 import datetime as dt
 import json
 import re
@@ -9,8 +9,10 @@ from .pictures import suitable, valid_url
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "docs/data"
 LEDGER = ROOT / "data/published.json"
+DAILY_STATUS = ROOT / "data/daily_status.json"
 CATEGORIES = ("智能硬件", "语音交互", "机器视觉", "端侧推理", "开发工具")
 REPO = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}")
+DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 BANNED = re.compile(
     r"该项目是|本项目是|面向.{0,25}(?:构建|实现)|赋能|一站式|颠覆性|神器|完美运行|"
     r"综上所述|克隆仓库|运行即可|开箱即用|让我们一起|作为一个?AI|首先其次|"
@@ -29,7 +31,8 @@ def read(path):
 
 
 def write(path, obj):
-    tmp = path.with_suffix(".tmp")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(path)
 
@@ -52,7 +55,7 @@ def validate_item(item):
     require(item["category"] in CATEGORIES, "未知分类")
     chips = item["chips"]
     require(isinstance(chips, list) and 1 <= len(chips) <= 3 and
-            all(re.fullmatch(r"[\w .+-]{1,24}", c) and c.strip() for c in chips), "芯片标签错误")
+            all(isinstance(c, str) and re.fullmatch(r"[\w .+-]{1,24}", c) and c.strip() for c in chips), "芯片标签错误")
     for key, bounds in LIMITS.items():
         prose(item[key], *bounds)
     for field in ("review", "detail"):
@@ -74,19 +77,49 @@ def validate_item(item):
 
 def validate(issue, used):
     require(set(issue) == {"date", "title", "lead", "items"}, "期刊字段不完整")
-    require(dt.date.fromisoformat(issue["date"]).isoformat() == issue["date"], "日期无效")
+    require(DATE_RE.fullmatch(issue["date"]) and dt.date.fromisoformat(issue["date"]).isoformat() == issue["date"], "日期无效")
     prose(issue["title"], 5, 28)
     prose(issue["lead"], 16, 140)
     items = issue["items"]
-    require(isinstance(items, list) and 3 <= len(items) <= 6, "每期须有 3–6 项")
+    # Zero-reserve policy: allow 1-6 genuine picks rather than padding to 3.
+    require(isinstance(items, list) and 1 <= len(items) <= 6, "每期须有 1–6 项")
     seen = set()
     for item in items:
         name = validate_item(item)
         require(name not in used and name not in seen, "重复推荐 " + name)
         seen.add(name)
-    require(len({p["category"] for p in items}) >= 2 and
-            len({c for p in items for c in p["chips"]}) >= 2, "请分散方向和平台")
+    if len(items) >= 3:
+        require(len({p["category"] for p in items}) >= 2 and
+                len({c for p in items for c in p["chips"]}) >= 2, "请分散方向和平台")
     return seen
+
+
+def read_daily_status():
+    if not DAILY_STATUS.exists():
+        return {}
+    return read(DAILY_STATUS)
+
+
+def validate_daily_status(status_map, issue_dates):
+    require(isinstance(status_map, dict), "daily_status.json 须为对象")
+    issue_set = set(issue_dates)
+    for key, value in status_map.items():
+        require(isinstance(key, str) and DATE_RE.fullmatch(key) and
+                dt.date.fromisoformat(key).isoformat() == key, "daily_status 日期键无效: " + str(key))
+        require(key not in issue_set, "日期同时存在于期刊和静默状态: " + key)
+        # Strictly forbid ANY extra keys so internal scan details/IPs can never leak into public repo.
+        require(isinstance(value, dict) and set(value.keys()) == {"date", "status"} and
+                value.get("date") == key and value.get("status") == "quiet",
+                "daily_status 仅允许脱敏 {date, status: 'quiet'}: " + key)
+
+
+def is_date_handled(date):
+    if (SITE / "index.json").exists() and date in read(SITE / "index.json"):
+        return "live"
+    status_map = read_daily_status()
+    if date in status_map:
+        return status_map[date].get("status", "quiet")
+    return None
 
 
 def derive(issues):
@@ -109,14 +142,32 @@ def verified():
     require(issues, "缺少历史期刊")
     for path, expected in derive(issues).items():
         require(read(path) == expected, "索引或已发记录不一致 " + path.name)
+    require(DAILY_STATUS.exists(), "缺少 data/daily_status.json")
+    validate_daily_status(read(DAILY_STATUS), [i["date"] for i in issues])
     return issues
 
 
 def publish(issue):
     history = verified()
+    status_map = read_daily_status()
     require(issue["date"] > history[0]["date"], "仅允许追加新一期")
+    require(issue["date"] not in status_map, "该日期已记录为静默休刊")
     outputs = derive([issue] + history)
     write(SITE / "issues" / (issue["date"] + ".json"), issue)
     for path, content in outputs.items():
         write(path, content)
+    verified()
+
+
+def record_quiet(date):
+    """Record a strictly desensitized {date, status: 'quiet'} marker to prevent failover double-run."""
+    require(isinstance(date, str) and DATE_RE.fullmatch(date) and
+            dt.date.fromisoformat(date).isoformat() == date, "日期无效")
+    history = verified()
+    require(date not in {i["date"] for i in history}, "该日期已正式发刊，不能标记静默")
+    status_map = read_daily_status()
+    require(date not in status_map, "该日期已记录为静默休刊")
+    # Strictly desensitized payload: no scan counts, no errors, no IPs, no watchlist info.
+    status_map[date] = {"date": date, "status": "quiet"}
+    write(DAILY_STATUS, dict(sorted(status_map.items())))
     verified()

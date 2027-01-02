@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths: ['docs/**', 'pipeline/**', 'data/**', 'tests/**', '.github/workflows/digest.yml']
   schedule:
-    - cron: '45 23 * * *' # 07:45 Asia/Shanghai
+    - cron: '0 0 * * *' # 08:00 Asia/Shanghai (55m isolation after HK1 Box 06:40-07:05 window)
   workflow_dispatch:
 
 permissions:
@@ -25,13 +25,14 @@ jobs:
         with:
           ref: main
       - run: python3 -m unittest discover -s tests -v
-      - name: Check today and fill a missed edition
+      - name: Check today and fill a missed edition (zero-reserve live pipeline)
         if: github.event_name != 'push'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL || vars.LLM_BASE_URL }}
           LLM_MODEL: ${{ secrets.LLM_MODEL || vars.LLM_MODEL }}
+          LLM_FALLBACK_MODEL: ${{ secrets.LLM_FALLBACK_MODEL || vars.LLM_FALLBACK_MODEL }}
         run: python3 -m pipeline.daily push
 
   deploy:
