@@ -19,6 +19,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from http.client import HTTPException
 from pathlib import Path
 
 from .edition import LEDGER, REPO, read, require
@@ -509,7 +510,7 @@ def cached_github_get(
             return None, {"status": exc.code, "from_cache": False, "paused_until": pause_until}
         save_rate_limit(rl)
         return None, {"status": exc.code, "from_cache": False}
-    except (OSError, ValueError):
+    except (OSError, ValueError, HTTPException):
         return None, {"status": 0, "from_cache": False}
 
 
