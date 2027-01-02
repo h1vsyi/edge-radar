@@ -43,16 +43,17 @@ PROTECTED_CORE_TERMS = frozenset({
 })
 
 # 30 evergreen core infrastructure anchors (Release-only ETag 304 conditional polling).
+# All 30 verified to publish formal GitHub Releases (HTTP 200 + ETag).
 EVERGREEN_ANCHORS = (
     "ggml-org/llama.cpp",
-    "ggerganov/whisper.cpp",
+    "ggml-org/whisper.cpp",
     "zephyrproject-rtos/zephyr",
-    "apache/nuttx",
-    "buildroot/buildroot",
     "rauc/rauc",
     "espressif/esp-idf",
     "espressif/esp-dl",
     "espressif/esp-sr",
+    "espressif/arduino-esp32",
+    "espressif/esp-at",
     "alibaba/MNN",
     "Tencent/ncnn",
     "k2-fsa/sherpa-onnx",
@@ -60,20 +61,20 @@ EVERGREEN_ANCHORS = (
     "microsoft/onnxruntime",
     "micropython/micropython",
     "RT-Thread/rt-thread",
-    "embassy-rs/embassy",
     "probe-rs/probe-rs",
-    "u-boot/u-boot",
-    "ARM-software/arm-trusted-firmware",
     "ros2/ros2",
     "PX4/PX4-Autopilot",
     "airockchip/rknn-toolkit2",
-    "tensorflow/tflite-micro",
     "ARM-software/CMSIS-NN",
     "lvgl/lvgl",
     "eclipse-threadx/threadx",
     "FreeRTOS/FreeRTOS-Kernel",
     "OpenAMP/open-amp",
     "sbabic/swupdate",
+    "raspberrypi/pico-sdk",
+    "hathach/tinyusb",
+    "platformio/platformio-core",
+    "openwrt/openwrt",
 )
 
 BAND1_QUERY_GROUPS = (
@@ -108,6 +109,8 @@ BAND4_RSS_FEEDS = (
     ("lwn.net", "https://lwn.net/headlines/rss", True),
     ("bootlin.com", "https://bootlin.com/blog/feed/", False),
     ("cnx-software.com", "https://www.cnx-software.com/feed/", True),
+    ("zephyrproject.org", "https://www.zephyrproject.org/feed/", False),
+    ("developer.espressif.com", "https://developer.espressif.com/blog/index.xml", False),
 )
 BAND4_GH_QUERIES = (
     ("embedded_bsp", "topic:embedded-linux"),
@@ -435,8 +438,17 @@ def cached_github_get(
 
     with _http_cache_conn() as db:
         cached = db.execute(
-            "SELECT etag, last_modified, body FROM http_cache WHERE url = ?", (url,)
+            "SELECT etag, last_modified, body, updated_at FROM http_cache WHERE url = ?", (url,)
         ).fetchone()
+
+    # 7-day cooldown for cached 404 responses so tag-only repos never burn quota.
+    if cached and cached[0] == "__HTTP_404__":
+        try:
+            age_d = (now_sh() - dt.datetime.fromisoformat(cached[3])).days
+        except (TypeError, ValueError):
+            age_d = 99
+        if age_d < 7:
+            return None, {"status": 404, "from_cache": True}
 
     headers = {
         "User-Agent": UA,
@@ -444,7 +456,7 @@ def cached_github_get(
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
-    if cached:
+    if cached and cached[0] != "__HTTP_404__":
         if cached[0]:
             headers["If-None-Match"] = cached[0]
         elif cached[1]:
@@ -474,6 +486,14 @@ def cached_github_get(
             body = cached[2]
             data = body if raw else json.loads(body)
             return data, {"status": 304, "from_cache": True}
+        if exc.code == 404:
+            with _http_cache_conn() as db:
+                db.execute(
+                    "INSERT OR REPLACE INTO http_cache VALUES (?,?,?,?,?)",
+                    (url, "__HTTP_404__", "", "", now_iso()),
+                )
+            save_rate_limit(rl)
+            return None, {"status": 404, "from_cache": False}
         if exc.code in (403, 429):
             reset_hdr = exc.headers.get("X-RateLimit-Reset") if exc.headers else None
             retry_after = exc.headers.get("Retry-After") if exc.headers else None
@@ -705,8 +725,15 @@ def cruise_band1() -> dict:
     raw_count, kept_count, watched_count, errors = 0, 0, 0, 0
     paused_until = 0
     hour_slot = now_sh().hour // 6
+    _tok, auth_mode = github_auth()
+    is_anon = (auth_mode == "anonymous")
+    max_queries = 2 if is_anon else len(BAND1_QUERY_GROUPS)
+    max_detail_fetches = 6 if is_anon else 999
+    detail_fetches = 0
 
-    for i, group in enumerate(BAND1_QUERY_GROUPS):
+    for offset in range(max_queries):
+        i = (day.toordinal() + hour_slot + offset) % len(BAND1_QUERY_GROUPS)
+        group = BAND1_QUERY_GROUPS[i]
         term = group[(day.toordinal() + hour_slot + i) % len(group)]
         cutoff = day - dt.timedelta(days=45 if i % 2 else 120)
         qualifier = "created" if i % 2 else "pushed"
@@ -722,6 +749,8 @@ def cruise_band1() -> dict:
         rows = data.get("items") or []
         raw_count += len(rows)
         for row in rows:
+            if detail_fetches >= max_detail_fetches:
+                break
             repo = row.get("full_name") or ""
             rk = repo.casefold()
             if rk in published or is_muted(rk, row.get("description") or "", ml):
@@ -729,6 +758,7 @@ def cruise_band1() -> dict:
             track, w = classify_and_score(row, day, mute_list=ml, prefs=prefs)
             if not track:
                 continue
+            detail_fetches += 1
             # Check root files for Track B systems repos or promising low-star repos
             root_files = []
             if row.get("language") in SYSTEMS_LANGUAGES or (row.get("stargazers_count") or 0) < 40:
@@ -971,7 +1001,12 @@ def cruise_band4() -> dict:
             errors += 1
 
     # 2. Public GitHub open embedded/BSP/robotics/agent-hardware & public recruiting summary repos
-    for category, q in BAND4_GH_QUERIES:
+    _tok4, auth_mode4 = github_auth()
+    gh_queries = BAND4_GH_QUERIES
+    if auth_mode4 == "anonymous":
+        idx4 = now_sh().date().toordinal() % len(BAND4_GH_QUERIES)
+        gh_queries = (BAND4_GH_QUERIES[idx4], BAND4_GH_QUERIES[(idx4 + 1) % len(BAND4_GH_QUERIES)])
+    for category, q in gh_queries:
         params = urllib.parse.urlencode({"q": f"{q} archived:false fork:false", "sort": "updated", "per_page": 8})
         data, meta = cached_github_get(f"https://api.github.com/search/repositories?{params}", band="band4_private")
         if not isinstance(data, dict):
